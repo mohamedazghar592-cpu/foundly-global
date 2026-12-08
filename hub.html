@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FoundlyGlobal — Commercial Partner Desk</title>
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBFC_ONczuEP4TZLiPLI3bQAVaZmqoMZ7E",
+      authDomain: "foundlyglobal.firebaseapp.com",
+      projectId: "foundlyglobal",
+      storageBucket: "foundlyglobal.firebasestorage.app",
+      messagingSenderId: "281291658460",
+      appId: "1:281291658460:web:cca4ua314793cdb41f1019"
+    };
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0b1120; color: #f8fafc; min-height: 100vh; padding: 18px; }
+    .container { max-width: 540px; margin: 0 auto; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 16px; border-bottom: 1px solid #1e293b; margin-bottom: 20px;
+    }
+    .brand { font-size: 20px; font-weight: 900; color: #ffffff; }
+    .brand span { color: #f59e0b; }
+    .hub-tag { background: rgba(245, 158, 11, 0.18); color: #fbbf24; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 8px; }
+
+    /* Cards & Forms */
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 18px;
+      padding: 20px; margin-bottom: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .card h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; color: #f8fafc; }
+    .card p { font-size: 13px; color: #94a3b8; margin-bottom: 14px; line-height: 1.5; }
+
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 11px; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; text-transform: uppercase; }
+    input, select {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #334155;
+      background: #0f172a; color: #ffffff; font-size: 14px; outline: none;
+    }
+    input:focus, select:focus { border-color: #f59e0b; }
+
+    .btn {
+      width: 100%; padding: 13px; border-radius: 11px; border: none;
+      font-size: 14px; font-weight: 800; cursor: pointer; text-align: center;
+      display: block; text-decoration: none;
+    }
+    .btn-amber { background: #f59e0b; color: #0f172a; }
+    .btn-green { background: #10b981; color: #ffffff; }
+    .btn-blue { background: #2563eb; color: #ffffff; }
+    .btn-outline { background: transparent; border: 1px solid #475569; color: #cbd5e1; }
+
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .alert-box { margin-top: 10px; padding: 11px; border-radius: 10px; font-size: 12.5px; font-weight: 700; display: none; }
+    .alert-red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid #ef4444; display: block; }
+    .alert-green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid #10b981; display: block; }
+
+    .report-row {
+      background: #0f172a; border: 1px solid #334155; border-radius: 12px;
+      padding: 12px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">Foundly<span>Hub</span></div>
+      <span class="hub-tag">🏢 Commercial Partner Portal</span>
+    </div>
+
+    <!-- SECTION 1: COMMERCIAL PARTNER LOGIN -->
+    <div id="hubLoginView" class="card">
+      <h2>Partner Reception Login</h2>
+      <p>Dedicated desk portal for Hotels, Malls, Airports, Transport Desks & Mobile Shops.</p>
+
+      <div class="form-group">
+        <label>Organization / Hub Name</label>
+        <input type="text" id="hubNameInput" placeholder="e.g. Al Khobar Grand Hotel Helpdesk" />
+      </div>
+
+      <div class="form-group">
+        <label>Hub Category</label>
+        <select id="hubCategoryInput">
+          <option value="Hotel / Resort">Hotel / Resort Reception</option>
+          <option value="Shopping Mall">Shopping Mall Customer Service</option>
+          <option value="Airport / Station">Airport / Railway / Bus Hub</option>
+          <option value="Mobile Shop">Mobile Shop (Safe-Buy Verification)</option>
+          <option value="Mosque / Event">Mosque / Event Lost & Found</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Desk Official Phone (With Country Code)</label>
+        <input type="tel" id="hubPhoneInput" placeholder="e.g. +966501234567" />
+      </div>
+
+      <div class="form-group">
+        <label>4-Digit Desk PIN</label>
+        <input type="password" id="hubPinInput" maxlength="4" inputmode="numeric" placeholder="••••" />
+      </div>
+
+      <button class="btn btn-amber" onclick="loginOrRegisterHub()">Access Partner Desk →</button>
+    </div>
+
+    <!-- SECTION 2: COMMERCIAL PARTNER DASHBOARD -->
+    <div id="hubDashboardView" style="display:none;">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <h2 id="activeHubTitle">Partner Desk</h2>
+            <p id="activeHubSub" style="margin-bottom:0;">Verified Commercial Hub</p>
+          </div>
+          <button onclick="logoutHub()" style="background:#334155; color:#f8fafc; border:none; padding:6px 12px; border-radius:8px; font-size:12px; cursor:pointer;">Logout</button>
+        </div>
+      </div>
+
+      <div class="action-grid">
+        <button class="btn btn-green" onclick="logHubFoundItem()">+ Log Found Item</button>
+        <a href="poster.html" class="btn btn-blue">🖨️ Print Reception QR</a>
+      </div>
+
+      <!-- Second-Hand / Customer IMEI Verification Tool -->
+      <div class="card">
+        <h2>🔍 Verify Customer Phone IMEI</h2>
+        <p>Before accepting or buying a used phone at your shop/desk, dial <strong>*#06#</strong> and verify if it was reported missing.</p>
+        <div class="form-group">
+          <input type="text" id="hubImeiInput" maxlength="15" placeholder="Enter 15-digit IMEI number..." />
+        </div>
+        <button class="btn btn-amber" onclick="checkHubImei()">Verify IMEI Status</button>
+        <div id="hubImeiResult" class="alert-box"></div>
+      </div>
+
+      <!-- Hub Logged Items -->
+      <div class="card">
+        <h2>📦 Items Logged by This Desk</h2>
+        <div id="hubItemsList">
+          <p>Loading desk inventory...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let hubData = JSON.parse(localStorage.getItem('foundly_hub_session') || 'null');
+
+    function initHub() {
+      if (hubData) {
+        document.getElementById('hubLoginView').style.display = 'none';
+        document.getElementById('hubDashboardView').style.display = 'block';
+        document.getElementById('activeHubTitle').textContent = hubData.name;
+        document.getElementById('activeHubSub').textContent = `${hubData.category} • ${hubData.phone}`;
+        loadHubItems();
+      }
+    }
+
+    async function loginOrRegisterHub() {
+      const name = document.getElementById('hubNameInput').value.trim();
+      const category = document.getElementById('hubCategoryInput').value;
+      const phone = document.getElementById('hubPhoneInput').value.trim();
+      const pin = document.getElementById('hubPinInput').value.replace(/\D/g, '');
+
+      if (!name || phone.length < 8 || pin.length !== 4) {
+        alert("Please fill Organization Name, Desk Phone (with country code), and 4-Digit PIN.");
+        return;
+      }
+
+      try {
+        const docRef = db.collection("commercial_hubs").doc(phone);
+        const doc = await docRef.get();
+
+        if (doc.exists) {
+          const existing = doc.data();
+          if (existing.pin !== pin) {
+            alert("Incorrect 4-Digit Desk PIN for this phone number.");
+            return;
+          }
+          hubData = existing;
+        } else {
+          hubData = { name, category, phone, pin, createdAt: Date.now() };
+          await docRef.set(hubData);
+        }
+
+        localStorage.setItem('foundly_hub_session', JSON.stringify(hubData));
+        // Also set standard report keys so report.html works seamlessly
+        localStorage.setItem('foundly_user_name', hubData.name);
+        localStorage.setItem('foundly_user_phone', hubData.phone);
+        localStorage.setItem('foundly_raw_phone', hubData.phone.replace(/\D/g, ''));
+        initHub();
+      } catch (e) {
+        alert("Portal error: " + e.message);
+      }
+    }
+
+    function logHubFoundItem() {
+      localStorage.setItem('foundly_report_type', 'FOUND');
+      window.location.href = 'report.html';
+    }
+
+    async function checkHubImei() {
+      const imei = document.getElementById('hubImeiInput').value.replace(/\D/g, '');
+      const box = document.getElementById('hubImeiResult');
+      if (imei.length < 14) {
+        box.className = "alert-box alert-red";
+        box.textContent = "Please enter a valid 15-digit IMEI.";
+        return;
+      }
+      box.style.display = "block";
+      box.textContent = "Checking FoundlyGlobal Registry...";
+
+      try {
+        const doc = await db.collection("safe_devices").doc(imei).get();
+        if (doc.exists && doc.data().status === "REPORTED_MISSING") {
+          const d = doc.data();
+          box.className = "alert-box alert-red";
+          box.innerHTML = `⚠️ ALERT: Reported Missing (${d.model}). Owner Contact: ${d.ownerPhone}`;
+        } else {
+          box.className = "alert-box alert-green";
+          box.textContent = "✅ CLEAN: No missing report found for this IMEI.";
+        }
+      } catch (e) {
+        box.className = "alert-box alert-red";
+        box.textContent = "Error: " + e.message;
+      }
+    }
+
+    async function loadHubItems() {
+      const list = document.getElementById('hubItemsList');
+      try {
+        const snap = await db.collection("reports").where("contactPhone", "==", hubData.phone).get();
+        if (snap.empty) {
+          list.innerHTML = `<p style="margin-bottom:0;">No found items logged by this desk yet.</p>`;
+          return;
+        }
+        list.innerHTML = "";
+        snap.forEach(doc => {
+          const r = doc.data();
+          const row = document.createElement('div');
+          row.className = "report-row";
+          row.innerHTML = `
+            <div>
+              <div style="font-weight:700; font-size:14px;">${r.name}</div>
+              <div style="font-size:12px; color:#94a3b8;">${r.category} • ${r.landmark || ''}</div>
+            </div>
+            <button onclick="deleteHubItem('${doc.id}')" style="background:#ef4444; color:#fff; border:none; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">Handed Over</button>
+          `;
+          list.appendChild(row);
+        });
+      } catch (e) {
+        list.innerHTML = `<p>Error loading items.</p>`;
+      }
+    }
+
+    async function deleteHubItem(id) {
+      if (!confirm("Confirm item handed over to verified owner? This will close the listing.")) return;
+      await db.collection("reports").doc(id).delete();
+      loadHubItems();
+    }
+
+    function logoutHub() {
+      localStorage.removeItem('foundly_hub_session');
+      location.reload();
+    }
+
+    initHub();
+  </script>
+</body>
+</html>
