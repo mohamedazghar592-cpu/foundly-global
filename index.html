@@ -5,14 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Foundly - Dashboard</title>
   <meta name="description" content="Report and recover lost luggage, passports, phones, and missing persons worldwide. Generate instant printable A4 missing reports for Hajj, Umrah, airports, railway stations, and public hubs." />
-<meta name="keywords" content="FoundlyGlobal, Lost and Found, Hajj Umrah Lost Items, Airport Lost and Found, Railway Lost Property, Missing Report A4, Saudi Arabia Lost and Found, India Lost and Found" />
+  <meta name="keywords" content="FoundlyGlobal, Lost and Found, Hajj Umrah Lost Items, Airport Lost and Found, Railway Lost Property, Missing Report A4, Saudi Arabia Lost and Found, India Lost and Found" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- Redirect to Login if not authenticated -->
+  <script>
+    if (!localStorage.getItem('foundly_user_phone') && !localStorage.getItem('foundly_raw_phone')) {
+      window.location.href = 'Login.html';
+    }
+  </script>
 
   <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
   <script>
-   const firebaseConfig = {
+    const firebaseConfig = {
       apiKey: "AIzaSyBFC_ONczuEP4TZLiPLI3bQAVaZmqoMZ7E",
       authDomain: "foundlyglobal.firebaseapp.com",
       projectId: "foundlyglobal",
@@ -26,23 +35,54 @@
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background-color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; padding: 16px; padding-bottom: 85px; }
+    body { background-color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; padding: 72px 16px 88px; }
     .dashboard-container { width: 100%; max-width: 480px; }
 
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-top: 10px; }
-    .welcome-text h2 { font-size: 20px; font-weight: 800; color: #0f172a; }
-    .welcome-text p { font-size: 12.5px; color: #64748b; margin-top: 2px; }
-    .btn-logout { background: #fee2e2; color: #dc2626; border: none; padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; }
+    /* Fixed App Top Bar */
+    .app-top-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 60px;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e8f0; display: flex; justify-content: center; z-index: 100;
+    }
+    .app-top-inner {
+      width: 100%; max-width: 480px; padding: 0 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .app-brand { font-size: 18px; font-weight: 900; color: #0f172a; letter-spacing: -0.4px; }
+    .app-brand span { color: #2563eb; }
 
-    .action-card-lost { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); border-radius: 20px; padding: 22px; color: white; margin-bottom: 16px; cursor: pointer; box-shadow: 0 8px 20px rgba(239, 68, 68, 0.25); display: flex; justify-content: space-between; align-items: center; text-decoration: none; }
-    .action-card-found { background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-radius: 20px; padding: 22px; color: white; margin-bottom: 24px; cursor: pointer; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); display: flex; justify-content: space-between; align-items: center; text-decoration: none; }
-    
-    .action-content h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
-    .action-content p { font-size: 12.5px; opacity: 0.9; }
-    .action-icon { font-size: 32px; background: rgba(255,255,255,0.2); width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+    /* Dual Mode Switcher */
+    .mode-pill { display: flex; background: #f1f5f9; padding: 3px; border-radius: 20px; border: 1px solid #e2e8f0; }
+    .mode-btn {
+      border: none; background: transparent; color: #64748b; font-size: 11px; font-weight: 700;
+      padding: 5px 10px; border-radius: 16px; cursor: pointer; transition: 0.2s;
+    }
+    .mode-btn.active { background: #0f172a; color: #ffffff; box-shadow: 0 2px 6px rgba(15,23,42,0.15); }
+
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .welcome-text h2 { font-size: 19px; font-weight: 800; color: #0f172a; }
+    .welcome-text p { font-size: 12px; color: #64748b; margin-top: 2px; }
+    .btn-logout { background: #fee2e2; color: #dc2626; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; }
+
+    .action-card-lost { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); border-radius: 20px; padding: 20px; color: white; margin-bottom: 12px; cursor: pointer; box-shadow: 0 8px 20px rgba(239, 68, 68, 0.22); display: flex; justify-content: space-between; align-items: center; text-decoration: none; }
+    .action-card-found { background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-radius: 20px; padding: 20px; color: white; margin-bottom: 12px; cursor: pointer; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.22); display: flex; justify-content: space-between; align-items: center; text-decoration: none; }
+    .action-card-phone { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); border-radius: 20px; padding: 18px 20px; color: white; margin-bottom: 20px; cursor: pointer; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22); display: flex; justify-content: space-between; align-items: center; text-decoration: none; border: none; width: 100%; text-align: left; }
+
+    .action-content h3 { font-size: 17px; font-weight: 800; margin-bottom: 3px; }
+    .action-content p { font-size: 12px; opacity: 0.92; }
+    .action-icon { font-size: 28px; background: rgba(255,255,255,0.2); width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    /* Commercial Hub Banner Card */
+    .hub-banner { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; border-radius: 20px; padding: 20px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18); }
+    .hub-badge { display: inline-block; background: rgba(245, 158, 11, 0.2); color: #fbbf24; font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px; text-transform: uppercase; }
+    .hub-banner h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .hub-banner p { font-size: 12.5px; color: #cbd5e1; margin-bottom: 14px; line-height: 1.45; }
+    .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-hub-action { background: #ffffff; color: #0f172a; border: none; padding: 10px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: center; text-decoration: none; }
+    .btn-hub-amber { background: #f59e0b; color: #0f172a; }
 
     .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .section-title { font-size: 15px; font-weight: 700; color: #1e293b; }
+    .section-title { font-size: 15px; font-weight: 800; color: #1e293b; }
     .report-count { font-size: 12px; font-weight: 700; background: #e2e8f0; color: #475569; padding: 2px 8px; border-radius: 10px; }
 
     .report-card { background: #ffffff; border-radius: 16px; padding: 14px; margin-bottom: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
@@ -50,7 +90,8 @@
     .report-badge { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; }
     .badge-lost { background: #fee2e2; color: #dc2626; }
     .badge-found { background: #dcfce7; color: #16a34a; }
-    
+    .badge-safe { background: #dcfce7; color: #15803d; }
+
     .report-body { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
     .report-thumb { width: 55px; height: 55px; border-radius: 10px; object-fit: cover; background: #f1f5f9; flex-shrink: 0; }
     .report-info h4 { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
@@ -61,24 +102,28 @@
     .btn-download { flex: 1; background: #fef3c7; color: #b45309; border: 1px solid #fde68a; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
     .btn-delete { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    .empty-card { background: #ffffff; border-radius: 16px; padding: 30px 20px; text-align: center; border: 1px solid #e2e8f0; color: #64748b; font-size: 13px; line-height: 1.5; }
+    .empty-card { background: #ffffff; border-radius: 16px; padding: 26px 18px; text-align: center; border: 1px solid #e2e8f0; color: #64748b; font-size: 13px; line-height: 1.5; }
 
     /* Views & Bottom Navigation */
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: center; z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.03); }
-    .bottom-nav-inner { width: 100%; max-width: 480px; display: flex; justify-content: space-around; padding: 8px 0; }
-    .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; color: #64748b; font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 16px; }
-    .nav-btn.active { color: #2563eb; font-weight: 700; }
+    .bottom-nav-inner { width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 0; }
+    .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; color: #64748b; font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 6px; }
+    .nav-btn.active { color: #2563eb; font-weight: 800; }
     .nav-btn span.nav-icon { font-size: 18px; }
 
-    /* Profile & Rules Cards */
+    /* Profile, IMEI & Rules Cards */
     .info-card { background: #ffffff; border-radius: 16px; padding: 16px; margin-bottom: 14px; border: 1px solid #e2e8f0; }
-    .info-card h3 { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .info-card h3 { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
     .info-card p, .info-card li { font-size: 13px; color: #475569; line-height: 1.55; }
     .info-card ul { padding-left: 18px; margin-top: 6px; }
     .info-card li { margin-bottom: 6px; }
+
+    .tracker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn-tracker { display: block; text-align: center; padding: 10px 8px; border-radius: 10px; font-size: 12.5px; font-weight: 700; text-decoration: none; color: #fff; background: #2563eb; }
+    .btn-tracker.apple { background: #0f172a; }
 
     .profile-avatar { width: 64px; height: 64px; border-radius: 50%; background: #eff6ff; color: #2563eb; font-size: 26px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; border: 2px solid #bfdbfe; }
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; text-align: center; }
@@ -86,12 +131,18 @@
     .stat-box strong { display: block; font-size: 18px; color: #0f172a; }
     .stat-box span { font-size: 11px; color: #64748b; }
 
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
     .form-input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; color: #0f172a; background: #fff; }
     .form-input:disabled { background: #f1f5f9; color: #64748b; }
     .btn-primary { width: 100%; background: #2563eb; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .btn-success { width: 100%; background: #10b981; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
     .btn-danger-outline { width: 100%; background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+
+    .device-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .imei-alert-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; display: none; }
+    .imei-alert-red { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; display: block; }
+    .imei-alert-green { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; display: block; }
 
     /* Accordion for Rules & Legal */
     details.legal-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
@@ -106,32 +157,69 @@
 </head>
 <body>
 
+  <!-- FIXED TOP APP BAR WITH DUAL MODE SWITCH -->
+  <header class="app-top-bar">
+    <div class="app-top-inner">
+      <div class="app-brand">Foundly<span>Global</span></div>
+      <div class="mode-pill">
+        <button class="mode-btn active" id="modeCitizenBtn" onclick="switchAppMode('citizen')">Aam Aadmi</button>
+        <button class="mode-btn" id="modeHubBtn" onclick="switchAppMode('hub')">Commercial Hub</button>
+      </div>
+    </div>
+  </header>
+
   <div class="dashboard-container">
     <div class="header">
       <div class="welcome-text">
         <h2 id="userNameDisplay">Hi, User</h2>
-        <p>Foundly Recovery Dashboard</p>
+        <p id="dashboardSubtitle">Citizen Recovery Dashboard</p>
       </div>
       <a href="Login.html" class="btn-logout" onclick="localStorage.clear()">Logout</a>
     </div>
 
     <!-- TAB 1: HOME DASHBOARD -->
     <div id="tab-home" class="tab-view active">
-      <a href="#" onclick="startReport('LOST')" class="action-card-lost">
-        <div class="action-content">
-          <h3>I Lost Something</h3>
-          <p>Report misplaced item or person</p>
-        </div>
-        <div class="action-icon">🚨</div>
-      </a>
 
-      <a href="#" onclick="startReport('FOUND')" class="action-card-found">
-        <div class="action-content">
-          <h3>I Found Something</h3>
-          <p>Help return item or person safely</p>
+      <!-- CITIZEN MODE ACTIONS -->
+      <div id="citizenModeView">
+        <a href="#" onclick="startReport('LOST')" class="action-card-lost">
+          <div class="action-content">
+            <h3>I Lost Something</h3>
+            <p>Report misplaced item, phone or person</p>
+          </div>
+          <div class="action-icon">🚨</div>
+        </a>
+
+        <a href="#" onclick="startReport('FOUND')" class="action-card-found">
+          <div class="action-content">
+            <h3>I Found Something</h3>
+            <p>Help return item or person safely</p>
+          </div>
+          <div class="action-icon">🤝</div>
+        </a>
+
+        <button onclick="switchTab('imei')" class="action-card-phone">
+          <div class="action-content">
+            <h3>Where is My Phone & Safe IMEI</h3>
+            <p>Save IMEI privately or verify second-hand phone</p>
+          </div>
+          <div class="action-icon">📱</div>
+        </button>
+      </div>
+
+      <!-- COMMERCIAL HUB MODE ACTIONS (Hotels, Malls, Airports, Mobile Shops) -->
+      <div id="hubModeView" style="display: none;">
+        <div class="hub-banner">
+          <span class="hub-badge">🏢 Partner Helpdesk Mode</span>
+          <h3>Commercial Hub Desk</h3>
+          <p>For Hotels, Malls, Transport Hubs & Second-Hand Mobile Shops. Log found items, print your reception QR poster, or check customer IMEI before buying.</p>
+          <div class="hub-grid">
+            <button onclick="startReport('FOUND')" class="btn-hub-action btn-hub-amber">+ Log Found Item</button>
+            <a href="poster.html" class="btn-hub-action">🖨️ Desk QR Poster</a>
+            <button onclick="switchTab('imei')" class="btn-hub-action" style="grid-column: span 2;">🔍 Verify Customer Phone IMEI</button>
+          </div>
         </div>
-        <div class="action-icon">🤝</div>
-      </a>
+      </div>
 
       <div class="section-header">
         <div class="section-title">My Submitted Reports</div>
@@ -143,7 +231,45 @@
       </div>
     </div>
 
-    <!-- TAB 2: USER PROFILE -->
+    <!-- TAB 2: WHERE IS MY PHONE & SAFE IMEI -->
+    <div id="tab-imei" class="tab-view">
+      <div class="info-card">
+        <h3>🛰️ Live Official Phone Trackers</h3>
+        <p>Logged in from another phone or PC? Locate, ring, or lock your lost device immediately via official trackers:</p>
+        <div class="tracker-grid">
+          <a href="https://www.google.com/android/find" target="_blank" class="btn-tracker">Android Find Hub</a>
+          <a href="https://www.icloud.com/find" target="_blank" class="btn-tracker apple">Apple Find My</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>🔍 Second-Hand Phone IMEI Check</h3>
+        <p style="margin-bottom: 10px;">Buying a used phone? Dial <strong>*#06#</strong> on the phone and enter its 15-digit IMEI below to verify if it was reported missing on FoundlyGlobal.</p>
+        <div class="form-group">
+          <input type="text" id="verifyImeiInput" class="form-input" maxlength="15" placeholder="Enter 15-digit IMEI to verify...">
+        </div>
+        <button onclick="verifySecondHandImei()" class="btn-primary">Check Missing Status</button>
+        <div id="verifyImeiResult" class="imei-alert-box"></div>
+      </div>
+
+      <div class="info-card">
+        <h3>🔐 My Safe IMEI Vault (Optional)</h3>
+        <p style="margin-bottom: 10px;">Save your phone's IMEI voluntarily. It remains <strong>SAFE (Private)</strong> and will only appear in missing alerts if you report it lost.</p>
+        <div class="form-group">
+          <label>Phone Brand & Model</label>
+          <input type="text" id="vaultPhoneModel" class="form-input" placeholder="e.g. Samsung Galaxy S26 Ultra">
+        </div>
+        <div class="form-group">
+          <label>15-Digit IMEI (Dial *#06#)</label>
+          <input type="text" id="vaultPhoneImei" class="form-input" maxlength="15" placeholder="e.g. 354891092837465">
+        </div>
+        <button onclick="saveSafeImei()" class="btn-success">Save to My Safe Vault</button>
+
+        <div id="mySavedDevicesList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: USER PROFILE -->
     <div id="tab-profile" class="tab-view">
       <div class="info-card" style="text-align: center;">
         <div class="profile-avatar" id="profileInitials">U</div>
@@ -169,7 +295,7 @@
       <div class="info-card">
         <h3>👤 Account Details</h3>
         <div class="form-group">
-          <label>Full Name</label>
+          <label>Full Name / Hub Desk Name</label>
           <input type="text" id="editUserName" class="form-input" placeholder="Enter your full name">
         </div>
         <div class="form-group">
@@ -186,7 +312,7 @@
       </div>
     </div>
 
-    <!-- TAB 3: RULES, GUIDES & LEGAL -->
+    <!-- TAB 4: RULES, GUIDES & LEGAL -->
     <div id="tab-rules" class="tab-view">
       <div class="section-header">
         <div class="section-title">App Guide, Safety Rules & Legal</div>
@@ -198,8 +324,8 @@
           <ul>
             <li><strong>1. Submit a Report:</strong> Tap <em>"I Lost Something"</em> or <em>"I Found Something"</em>, add a clear photo, item title, and last seen area.</li>
             <li><strong>2. Smart Matching:</strong> Tap <em>"Check Matches"</em> on your report card to view opposite reports in the same category across all locations.</li>
-            <li><strong>3. Share Official A4 Sheet:</strong> For lost items/persons, use the <em>"Download"</em> button to save the official A4 missing report and share it on WhatsApp or local groups.</li>
-            <li><strong>4. Close Report:</strong> Once your item is recovered, delete your report from the dashboard.</li>
+            <li><strong>3. Safe IMEI Vault:</strong> Save your phone IMEI privately. Only when you tap <em>"I Lost This Phone"</em> does it move to missing alerts and generate an A4 report.</li>
+            <li><strong>4. Close Report:</strong> Once your item is recovered, delete your report or mark your phone as recovered.</li>
           </ul>
         </div>
       </details>
@@ -209,7 +335,7 @@
         <div class="legal-content">
           <ul>
             <li><strong>Meet in Public Places:</strong> Always exchange items at safe, crowded public spots (police station, mall, metro station, or bank).</li>
-            <li><strong>Verify Ownership First:</strong> Before handing over a found item, ask the claimant for proof (purchase bill, serial number, lock-screen wallpaper, or unique marks).</li>
+            <li><strong>Verify Ownership First:</strong> Before handing over a found item, ask the claimant for proof (purchase bill, IMEI/serial number, or unique marks).</li>
             <li><strong>No Advance Payments:</strong> Never send money online for courier charges or rewards before seeing and verifying your item in person.</li>
             <li><strong>Missing Persons:</strong> Always inform local police authorities immediately alongside posting on Foundly.</li>
           </ul>
@@ -219,8 +345,8 @@
       <details class="legal-item">
         <summary>🔒 Privacy Policy</summary>
         <div class="legal-content">
-          <p><strong>Information We Collect:</strong> Foundly collects your name, mobile number, uploaded item/person photos, and last seen location solely to match lost and found reports.</p>
-          <p style="margin-top: 6px;"><strong>How Data is Used:</strong> Your contact number is displayed on matched reports so genuine finders or owners can reach you. We never sell or rent your personal data to third-party advertisers.</p>
+          <p><strong>Information We Collect:</strong> Foundly collects your name, mobile number, uploaded item/person photos, optional voluntarily entered IMEI numbers, and last seen location solely to match lost and found reports.</p>
+          <p style="margin-top: 6px;"><strong>How Data is Used:</strong> Saved IMEI numbers remain private until you explicitly report a device missing. We never sell or rent your personal data to third-party advertisers.</p>
           <p style="margin-top: 6px;"><strong>Data Control:</strong> You can delete individual reports anytime from your dashboard or erase all your data from the Profile tab.</p>
         </div>
       </details>
@@ -229,7 +355,7 @@
         <summary>📜 Terms & Conditions</summary>
         <div class="legal-content">
           <ul>
-            <li>Foundly acts strictly as a community discovery and matching platform between finders and owners.</li>
+            <li>Foundly acts strictly as a community discovery and matching platform between finders, owners, and partner hubs.</li>
             <li>Users must upload genuine, accurate reports. Fake, spam, or misleading listings will be removed.</li>
             <li>Foundly is not responsible for item condition, offline disputes, or financial transactions between users.</li>
           </ul>
@@ -248,12 +374,16 @@
     </div>
   </div>
 
-  <!-- Bottom Navigation -->
+  <!-- Bottom Navigation (4 App Tabs) -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
         <span class="nav-icon">🏠</span>
         <span>Home</span>
+      </button>
+      <button class="nav-btn" id="nav-imei" onclick="switchTab('imei')">
+        <span class="nav-icon">📱</span>
+        <span>Safe IMEI</span>
       </button>
       <button class="nav-btn" id="nav-profile" onclick="switchTab('profile')">
         <span class="nav-icon">👤</span>
@@ -261,7 +391,7 @@
       </button>
       <button class="nav-btn" id="nav-rules" onclick="switchTab('rules')">
         <span class="nav-icon">📋</span>
-        <span>Rules & Guide</span>
+        <span>Rules</span>
       </button>
     </div>
   </nav>
@@ -282,12 +412,26 @@
     }
     updateUserUI();
 
+    // Dual-Mode Switch: Aam Aadmi vs Commercial Hub
+    function switchAppMode(mode) {
+      localStorage.setItem('foundly_app_mode', mode);
+      document.getElementById('modeCitizenBtn').classList.toggle('active', mode === 'citizen');
+      document.getElementById('modeHubBtn').classList.toggle('active', mode === 'hub');
+      document.getElementById('citizenModeView').style.display = mode === 'citizen' ? 'block' : 'none';
+      document.getElementById('hubModeView').style.display = mode === 'hub' ? 'block' : 'none';
+      document.getElementById('dashboardSubtitle').textContent =
+        mode === 'hub' ? 'Commercial Hub & Reception Desk' : 'Citizen Recovery Dashboard';
+    }
+    const savedMode = localStorage.getItem('foundly_app_mode') || 'citizen';
+    switchAppMode(savedMode);
+
     function switchTab(tabName) {
       document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
       document.getElementById('tab-' + tabName).classList.add('active');
       document.getElementById('nav-' + tabName).classList.add('active');
       window.scrollTo(0, 0);
+      if (tabName === 'imei') loadSafeDevices();
     }
 
     function saveProfileName() {
@@ -307,6 +451,155 @@
       window.location.href = 'report.html';
     }
 
+    // ================= SAFE IMEI VAULT & SECOND-HAND CHECK =================
+    async function saveSafeImei() {
+      const model = document.getElementById('vaultPhoneModel').value.trim();
+      const imei = document.getElementById('vaultPhoneImei').value.replace(/\D/g, '');
+      if (!model || imei.length < 14) {
+        alert("Please enter your Phone Model and a valid 15-digit IMEI number.");
+        return;
+      }
+      if (!userPhone && !fullPhone) {
+        alert("Please log in first to save your device to your Safe Vault.");
+        return;
+      }
+      try {
+        await db.collection("safe_devices").doc(imei).set({
+          imei: imei,
+          model: model,
+          ownerName: userName,
+          ownerPhone: fullPhone,
+          rawPhone: userPhone,
+          status: "SAFE",
+          createdAt: Date.now()
+        });
+        document.getElementById('vaultPhoneModel').value = "";
+        document.getElementById('vaultPhoneImei').value = "";
+        alert("Saved to your Safe Vault! Status is SAFE (Private) until you report it lost.");
+        loadSafeDevices();
+      } catch (e) {
+        alert("Error saving device: " + e.message);
+      }
+    }
+
+    async function loadSafeDevices() {
+      const container = document.getElementById('mySavedDevicesList');
+      if (!userPhone) {
+        container.innerHTML = `<p style="margin-top:12px; font-size:12px; color:#64748b;">Log in with your mobile number to view your saved devices.</p>`;
+        return;
+      }
+      try {
+        const snap = await db.collection("safe_devices").where("rawPhone", "==", userPhone).get();
+        if (snap.empty) {
+          container.innerHTML = `<p style="margin-top:12px; font-size:12px; color:#64748b;">No devices saved in your vault yet.</p>`;
+          return;
+        }
+        container.innerHTML = "";
+        snap.forEach(doc => {
+          const d = doc.data();
+          const isMissing = d.status === "REPORTED_MISSING";
+          const div = document.createElement('div');
+          div.className = "device-box";
+          div.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="report-badge ${isMissing ? 'badge-lost' : 'badge-safe'}">
+                ${isMissing ? '⚠️ REPORTED MISSING' : '🛡️ SAFE (PRIVATE)'}
+              </span>
+              <button onclick="deleteSafeDevice('${d.imei}')" style="background:none; border:none; color:#dc2626; font-size:12px; cursor:pointer;">Remove</button>
+            </div>
+            <div style="font-weight:800; font-size:14px; color:#0f172a;">${d.model}</div>
+            <div style="font-size:12px; color:#475569; margin:3px 0 10px;">IMEI: <strong>${d.imei}</strong></div>
+            ${
+              isMissing
+                ? `<button onclick="markPhoneRecovered('${d.imei}')" class="btn-success">✅ Mark Phone as Recovered</button>`
+                : `<button onclick="reportDeviceLost('${d.imei}', '${d.model.replace(/'/g, "\\'")}')" class="btn-danger-outline" style="margin-top:0;">🚨 I Lost This Phone (Report & A4 PDF)</button>`
+            }
+          `;
+          container.appendChild(div);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function reportDeviceLost(imei, model) {
+      if (!confirm(`Mark ${model} (IMEI: ${imei}) as LOST/STOLEN? This will alert second-hand buyers and download your Official A4 Missing Report.`)) return;
+      try {
+        await db.collection("safe_devices").doc(imei).update({
+          status: "REPORTED_MISSING",
+          reportedAt: Date.now()
+        });
+
+        const reportPayload = {
+          type: "LOST",
+          category: "Mobile Phone",
+          name: `${model} (IMEI: ${imei})`,
+          desc: `Lost/Missing Mobile Phone. Verified IMEI: ${imei}. Please verify IMEI before purchasing or contact owner immediately.`,
+          contactName: userName,
+          contactPhone: fullPhone,
+          createdAt: Date.now()
+        };
+        const docRef = await db.collection("reports").add(reportPayload);
+        reportPayload.id = docRef.id;
+        window.userReportsMap[docRef.id] = reportPayload;
+
+        loadSafeDevices();
+        loadUserReports();
+        downloadMissingReport(docRef.id);
+      } catch (e) {
+        alert("Error reporting device lost: " + e.message);
+      }
+    }
+
+    async function markPhoneRecovered(imei) {
+      try {
+        await db.collection("safe_devices").doc(imei).update({
+          status: "SAFE",
+          reportedAt: null
+        });
+        alert("Great news! Device status reset to SAFE.");
+        loadSafeDevices();
+      } catch (e) {
+        alert("Error updating status: " + e.message);
+      }
+    }
+
+    async function deleteSafeDevice(imei) {
+      if (!confirm("Remove this device from your Safe Vault?")) return;
+      await db.collection("safe_devices").doc(imei).delete();
+      loadSafeDevices();
+    }
+
+    async function verifySecondHandImei() {
+      const imei = document.getElementById('verifyImeiInput').value.replace(/\D/g, '');
+      const box = document.getElementById('verifyImeiResult');
+      if (imei.length < 14) {
+        box.className = "imei-alert-box imei-alert-red";
+        box.textContent = "Please enter a valid 15-digit IMEI number.";
+        return;
+      }
+      box.className = "imei-alert-box";
+      box.style.display = "block";
+      box.textContent = "Checking FoundlyGlobal Registry...";
+
+      try {
+        const doc = await db.collection("safe_devices").doc(imei).get();
+        if (doc.exists && doc.data().status === "REPORTED_MISSING") {
+          const d = doc.data();
+          const dt = d.reportedAt ? new Date(d.reportedAt).toLocaleDateString() : 'Recently';
+          box.className = "imei-alert-box imei-alert-red";
+          box.innerHTML = `⚠️ WARNING: This device (${d.model}) was REPORTED MISSING on FoundlyGlobal (${dt}). Do not purchase — contact owner at ${d.ownerPhone}.`;
+        } else {
+          box.className = "imei-alert-box imei-alert-green";
+          box.textContent = "✅ SAFE: No missing or stolen report found for this IMEI on FoundlyGlobal.";
+        }
+      } catch (e) {
+        box.className = "imei-alert-box imei-alert-red";
+        box.textContent = "Error checking IMEI: " + e.message;
+      }
+    }
+
+    // ================= EXISTING REPORTS & A4 PDF GENERATOR =================
     async function loadUserReports() {
       const container = document.getElementById('myReportsList');
       
@@ -400,8 +693,8 @@
       if (!report) return;
 
       const canvas = document.createElement('canvas');
-      canvas.width = 794;   // Standard A4 Width
-      canvas.height = 1123; // Standard A4 Height
+      canvas.width = 794;
+      canvas.height = 1123;
       const ctx = canvas.getContext('2d');
 
       const isPerson = (report.category || '').startsWith('Person');
@@ -410,11 +703,9 @@
       const labelBg = '#f8fafc';
       const borderGray = '#cbd5e1';
 
-      // 1. Crisp White A4 Page
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // 2. Official Double Border Frame
       const pad = 26;
       ctx.strokeStyle = primaryColor;
       ctx.lineWidth = 4;
@@ -427,7 +718,6 @@
       const innerX = pad + 22;
       const innerW = canvas.width - innerX * 2;
 
-      // 3. Top Official Header Banner
       ctx.fillStyle = primaryColor;
       ctx.fillRect(innerX, pad + 20, innerW, 86);
 
@@ -439,7 +729,6 @@
       ctx.font = '900 32px sans-serif';
       ctx.fillText(isPerson ? 'MISSING PERSON ALERT' : 'OFFICIAL MISSING REPORT', canvas.width / 2, pad + 82);
 
-      // 4. Case ID & Date Metadata Strip
       const stripY = pad + 114;
       ctx.fillStyle = '#fef2f2';
       ctx.fillRect(innerX, stripY, innerW, 34);
@@ -462,19 +751,16 @@
       ctx.textAlign = 'right';
       ctx.fillText(`DATE: ${reportDate}`, innerX + innerW - 12, stripY + 22);
 
-      // 5. Upper Section: Photo Box (Left) + Structured Details Table (Right)
       const upperY = stripY + 48;
       const photoW = 215;
       const photoH = 245;
 
-      // Photo Outer Box
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(innerX, upperY, photoW, photoH);
       ctx.strokeStyle = '#334155';
       ctx.lineWidth = 2;
       ctx.strokeRect(innerX, upperY, photoW, photoH);
 
-      // Photo Caption Strip at bottom of photo box
       ctx.fillStyle = '#1e293b';
       ctx.fillRect(innerX, upperY + photoH - 26, photoW, 26);
       ctx.fillStyle = '#ffffff';
@@ -482,27 +768,22 @@
       ctx.textAlign = 'center';
       ctx.fillText('REFERENCE PHOTOGRAPH', innerX + photoW / 2, upperY + photoH - 9);
 
-      // Helper to draw bordered table row
       function drawTableRow(label, value, x, y, totalW, labelColW, rowH) {
-        // Label cell
         ctx.fillStyle = labelBg;
         ctx.fillRect(x, y, labelColW, rowH);
         ctx.strokeStyle = borderGray;
         ctx.lineWidth = 1;
         ctx.strokeRect(x, y, labelColW, rowH);
 
-        // Value cell
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(x + labelColW, y, totalW - labelColW, rowH);
         ctx.strokeRect(x + labelColW, y, totalW - labelColW, rowH);
 
-        // Label text
         ctx.fillStyle = '#334155';
         ctx.font = 'bold 13px sans-serif';
         ctx.textAlign = 'left';
         ctx.fillText(label, x + 10, y + 23);
 
-        // Value text (wrapped up to 2 lines if needed)
         ctx.fillStyle = darkSlate;
         ctx.font = 'bold 14px sans-serif';
         const maxValW = totalW - labelColW - 20;
@@ -530,7 +811,6 @@
         const tableW = innerW - photoW - 16;
         let curY = upperY;
 
-        // Right Table Header
         ctx.fillStyle = darkSlate;
         ctx.fillRect(tableX, curY, tableW, 30);
         ctx.fillStyle = '#ffffff';
@@ -542,8 +822,8 @@
         curY = drawTableRow('Subject / Title', report.name || 'Missing Item', tableX, curY, tableW, 130, 42);
         curY = drawTableRow('Category', report.category || 'General', tableX, curY, tableW, 130, 38);
 
-if ((isPerson || report.category === 'Pets') && (report.age || report.gender)) {         
-  const ag = [report.age ? `${report.age} Years` : '', report.gender || ''].filter(Boolean).join(' / ');
+        if ((isPerson || report.category === 'Pets') && (report.age || report.gender)) {
+          const ag = [report.age ? `${report.age} Years` : '', report.gender || ''].filter(Boolean).join(' / ');
           curY = drawTableRow('Age & Gender', ag, tableX, curY, tableW, 130, 38);
         }
 
@@ -553,7 +833,6 @@ if ((isPerson || report.category === 'Pets') && (report.age || report.gender)) {
           curY = drawTableRow('Reward Offered', report.reward, tableX, curY, tableW, 130, 38);
         }
 
-        // 6. Full-Width Section 2: Incident & Location Particulars
         let sec2Y = Math.max(curY + 18, upperY + photoH + 18);
         ctx.fillStyle = darkSlate;
         ctx.fillRect(innerX, sec2Y, innerW, 30);
@@ -571,7 +850,6 @@ if ((isPerson || report.category === 'Pets') && (report.age || report.gender)) {
           : reportDate;
         sec2Y = drawTableRow('Date & Time Seen', seenTimeStr, innerX, sec2Y, innerW, 185, 38);
 
-        // Multi-line Description Box
         const descText = report.desc || report.description || 'No additional description provided.';
         const descBoxH = 92;
         ctx.fillStyle = labelBg;
@@ -590,7 +868,6 @@ if ((isPerson || report.category === 'Pets') && (report.age || report.gender)) {
         ctx.fillStyle = '#64748b';
         ctx.fillText('& Description', innerX + 10, sec2Y + 42);
 
-        // Wrap description up to 4 lines
         ctx.fillStyle = darkSlate;
         ctx.font = '13.5px sans-serif';
         const dWords = String(descText).split(' ');
@@ -615,7 +892,6 @@ if ((isPerson || report.category === 'Pets') && (report.age || report.gender)) {
         ctx.fillText(dLine.trim(), innerX + 195, dY);
         sec2Y += descBoxH + 18;
 
-        // 7. Section 3: Foundly Official Rules & Handover Guidelines
         ctx.fillStyle = '#1e293b';
         ctx.fillRect(innerX, sec2Y, innerW, 28);
         ctx.fillStyle = '#ffffff';
@@ -643,7 +919,6 @@ if ((isPerson || report.category === 'Pets') && (report.age || report.gender)) {
           rY += 23;
         });
 
-        // 8. Official Contact & Verification Footer Box
         const footerY = canvas.height - pad - 122;
         ctx.fillStyle = '#fef2f2';
         ctx.fillRect(innerX, footerY, innerW, 84);
@@ -664,12 +939,10 @@ if ((isPerson || report.category === 'Pets') && (report.age || report.gender)) {
         ctx.font = '12px sans-serif';
         ctx.fillText('Verified Digital Report • Foundly Global Recovery System', canvas.width / 2, footerY + 74);
 
-        // Bottom Disclaimer Line
         ctx.fillStyle = '#64748b';
         ctx.font = '11px sans-serif';
         ctx.fillText('This A4 sheet is system-generated by Foundly for public awareness & safe recovery assistance.', canvas.width / 2, canvas.height - pad - 14);
 
-        // Trigger PNG Download
         const link = document.createElement('a');
         const safeName = (report.name || 'Missing_Report').replace(/[^a-z0-9]/gi, '_');
         link.download = `Foundly_Official_A4_${safeName}.png`;
