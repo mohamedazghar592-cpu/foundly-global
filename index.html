@@ -40,7 +40,7 @@
 
     /* Fixed App Top Bar */
     .app-top-bar {
-      position: fixed; top: 0; left: 0; right: 0; height: 60px;
+      position: fixed; top: 0; left: 0; right: 0; height: 58px;
       background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
       border-bottom: 1px solid #e2e8f0; display: flex; justify-content: center; z-index: 100;
     }
@@ -48,16 +48,8 @@
       width: 100%; max-width: 480px; padding: 0 16px;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .app-brand { font-size: 18px; font-weight: 900; color: #0f172a; letter-spacing: -0.4px; }
+    .app-brand { font-size: 19px; font-weight: 900; color: #0f172a; letter-spacing: -0.4px; }
     .app-brand span { color: #2563eb; }
-
-    /* Dual Mode Switcher */
-    .mode-pill { display: flex; background: #f1f5f9; padding: 3px; border-radius: 20px; border: 1px solid #e2e8f0; }
-    .mode-btn {
-      border: none; background: transparent; color: #64748b; font-size: 11px; font-weight: 700;
-      padding: 5px 10px; border-radius: 16px; cursor: pointer; transition: 0.2s;
-    }
-    .mode-btn.active { background: #0f172a; color: #ffffff; box-shadow: 0 2px 6px rgba(15,23,42,0.15); }
 
     .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
     .welcome-text h2 { font-size: 19px; font-weight: 800; color: #0f172a; }
@@ -71,15 +63,6 @@
     .action-content h3 { font-size: 17px; font-weight: 800; margin-bottom: 3px; }
     .action-content p { font-size: 12px; opacity: 0.92; }
     .action-icon { font-size: 28px; background: rgba(255,255,255,0.2); width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-
-    /* Commercial Hub Banner Card */
-    .hub-banner { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; border-radius: 20px; padding: 20px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18); }
-    .hub-badge { display: inline-block; background: rgba(245, 158, 11, 0.2); color: #fbbf24; font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px; text-transform: uppercase; }
-    .hub-banner h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
-    .hub-banner p { font-size: 12.5px; color: #cbd5e1; margin-bottom: 14px; line-height: 1.45; }
-    .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-hub-action { background: #ffffff; color: #0f172a; border: none; padding: 10px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: center; text-decoration: none; }
-    .btn-hub-amber { background: #f59e0b; color: #0f172a; }
 
     .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .section-title { font-size: 15px; font-weight: 800; color: #1e293b; }
@@ -157,14 +140,11 @@
 </head>
 <body>
 
-  <!-- FIXED TOP APP BAR WITH DUAL MODE SWITCH -->
+  <!-- FIXED TOP APP BAR (ONLY BRAND + QR POSTER) -->
   <header class="app-top-bar">
     <div class="app-top-inner">
       <div class="app-brand">Foundly<span>Global</span></div>
-      <div class="mode-pill">
-        <button class="mode-btn active" id="modeCitizenBtn" onclick="switchAppMode('citizen')">Aam Aadmi</button>
-        <button class="mode-btn" id="modeHubBtn" onclick="switchAppMode('hub')">Commercial Hub</button>
-      </div>
+      <a href="poster.html" style="font-size:12px; font-weight:700; color:#2563eb; text-decoration:none; background:#eff6ff; padding:6px 10px; border-radius:8px;">🖨️ QR Poster</a>
     </div>
   </header>
 
@@ -172,54 +152,36 @@
     <div class="header">
       <div class="welcome-text">
         <h2 id="userNameDisplay">Hi, User</h2>
-        <p id="dashboardSubtitle">Citizen Recovery Dashboard</p>
+        <p>Foundly Recovery Dashboard</p>
       </div>
       <a href="Login.html" class="btn-logout" onclick="localStorage.clear()">Logout</a>
     </div>
 
     <!-- TAB 1: HOME DASHBOARD -->
     <div id="tab-home" class="tab-view active">
-
-      <!-- CITIZEN MODE ACTIONS -->
-      <div id="citizenModeView">
-        <a href="#" onclick="startReport('LOST')" class="action-card-lost">
-          <div class="action-content">
-            <h3>I Lost Something</h3>
-            <p>Report misplaced item, phone or person</p>
-          </div>
-          <div class="action-icon">🚨</div>
-        </a>
-
-        <a href="#" onclick="startReport('FOUND')" class="action-card-found">
-          <div class="action-content">
-            <h3>I Found Something</h3>
-            <p>Help return item or person safely</p>
-          </div>
-          <div class="action-icon">🤝</div>
-        </a>
-
-        <button onclick="switchTab('imei')" class="action-card-phone">
-          <div class="action-content">
-            <h3>Where is My Phone & Safe IMEI</h3>
-            <p>Save IMEI privately or verify second-hand phone</p>
-          </div>
-          <div class="action-icon">📱</div>
-        </button>
-      </div>
-
-      <!-- COMMERCIAL HUB MODE ACTIONS (Hotels, Malls, Airports, Mobile Shops) -->
-      <div id="hubModeView" style="display: none;">
-        <div class="hub-banner">
-          <span class="hub-badge">🏢 Partner Helpdesk Mode</span>
-          <h3>Commercial Hub Desk</h3>
-          <p>For Hotels, Malls, Transport Hubs & Second-Hand Mobile Shops. Log found items, print your reception QR poster, or check customer IMEI before buying.</p>
-          <div class="hub-grid">
-            <button onclick="startReport('FOUND')" class="btn-hub-action btn-hub-amber">+ Log Found Item</button>
-            <a href="poster.html" class="btn-hub-action">🖨️ Desk QR Poster</a>
-            <button onclick="switchTab('imei')" class="btn-hub-action" style="grid-column: span 2;">🔍 Verify Customer Phone IMEI</button>
-          </div>
+      <a href="#" onclick="startReport('LOST')" class="action-card-lost">
+        <div class="action-content">
+          <h3>I Lost Something</h3>
+          <p>Report misplaced item, phone or person</p>
         </div>
-      </div>
+        <div class="action-icon">🚨</div>
+      </a>
+
+      <a href="#" onclick="startReport('FOUND')" class="action-card-found">
+        <div class="action-content">
+          <h3>I Found Something</h3>
+          <p>Help return item or person safely</p>
+        </div>
+        <div class="action-icon">🤝</div>
+      </a>
+
+      <button onclick="switchTab('imei')" class="action-card-phone">
+        <div class="action-content">
+          <h3>Where is My Phone & Safe IMEI</h3>
+          <p>Save IMEI privately or verify second-hand phone</p>
+        </div>
+        <div class="action-icon">📱</div>
+      </button>
 
       <div class="section-header">
         <div class="section-title">My Submitted Reports</div>
@@ -295,7 +257,7 @@
       <div class="info-card">
         <h3>👤 Account Details</h3>
         <div class="form-group">
-          <label>Full Name / Hub Desk Name</label>
+          <label>Full Name</label>
           <input type="text" id="editUserName" class="form-input" placeholder="Enter your full name">
         </div>
         <div class="form-group">
@@ -411,19 +373,6 @@
       document.getElementById('profileInitials').textContent = userName.charAt(0).toUpperCase();
     }
     updateUserUI();
-
-    // Dual-Mode Switch: Aam Aadmi vs Commercial Hub
-    function switchAppMode(mode) {
-      localStorage.setItem('foundly_app_mode', mode);
-      document.getElementById('modeCitizenBtn').classList.toggle('active', mode === 'citizen');
-      document.getElementById('modeHubBtn').classList.toggle('active', mode === 'hub');
-      document.getElementById('citizenModeView').style.display = mode === 'citizen' ? 'block' : 'none';
-      document.getElementById('hubModeView').style.display = mode === 'hub' ? 'block' : 'none';
-      document.getElementById('dashboardSubtitle').textContent =
-        mode === 'hub' ? 'Commercial Hub & Reception Desk' : 'Citizen Recovery Dashboard';
-    }
-    const savedMode = localStorage.getItem('foundly_app_mode') || 'citizen';
-    switchAppMode(savedMode);
 
     function switchTab(tabName) {
       document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
