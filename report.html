@@ -63,7 +63,7 @@ const firebaseConfig = {
   <div class="form-container">
     <div class="top-bar">
       <a href="index.html" class="btn-back">←</a>
-      <div class="page-title">Submit Report</div>
+      <div class="page-title" id="mainPageTitle">Submit Report</div>
     </div>
 
     <span id="reportTypeBadge" class="report-badge badge-lost">LOST REPORT</span>
@@ -72,15 +72,15 @@ const firebaseConfig = {
       
       <!-- SECTION 1: Core Details -->
       <div class="section-card">
-        <div class="section-title">1. What are you reporting?</div>
+        <div class="section-title" id="sec1Title">1. What are you reporting?</div>
 
         <div class="form-group">
           <label class="form-label">Category</label>
           <select id="itemCategory" class="form-select" onchange="updateFormBasedOnCategory()" required>
             <option value="">-- Select Category --</option>
             <optgroup label="👤 People (Urgent)">
-              <option value="Person - Child">👶 Missing Child</option>
-              <option value="Person - Adult/Elderly">👤 Missing Adult / Elderly</option>
+              <option value="Person - Child" id="optChild">👶 Missing Child</option>
+              <option value="Person - Adult/Elderly" id="optAdult">👤 Missing Adult / Elderly</option>
             </optgroup>
             <optgroup label="🐾 Living Pets">
               <option value="Pets">🐶 Pets (Dog, Cat, Bird)</option>
@@ -110,7 +110,7 @@ const firebaseConfig = {
 
         <div class="row-2" id="personDetailsGroup" style="display: none;">
           <div class="form-group">
-            <label class="form-label">Age</label>
+            <label class="form-label" id="ageLabel">Age</label>
             <input type="number" id="personAge" class="form-input" placeholder="e.g. 6">
           </div>
           <div class="form-group">
@@ -125,6 +125,25 @@ const firebaseConfig = {
         <div class="form-group" id="rewardGroup" style="display: none;">
           <label class="form-label">Reward (Optional)</label>
           <input type="text" id="rewardAmount" class="form-input" placeholder="e.g. 500 SAR or None">
+        </div>
+
+        <!-- COMMERCIAL HUB / CUSTODY SECTION (ONLY FOR FOUND REPORTS) -->
+        <div id="foundCustodyGroup" style="display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 12px; margin-bottom: 14px;">
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label class="form-label" style="color: #166534;">🏢 Current Custody / Where is it kept?</label>
+            <select id="custodyLocation" class="form-select" style="background: #ffffff;">
+              <option value="With Finder (Personal Custody)">With Finder (Personal Custody)</option>
+              <option value="Deposited at Mall / Building Security Desk">Deposited at Mall / Building Security Desk</option>
+              <option value="Airport / Metro / Railway Lost & Found">Airport / Metro / Railway Lost & Found</option>
+              <option value="Mosque / Haram / Event Help Desk">Mosque / Haram / Event Help Desk</option>
+              <option value="Handed Over to Police Station">Handed Over to Police Station</option>
+              <option value="Hotel / Hospital Reception Desk">Hotel / Hospital Reception Desk</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" style="color: #166534;">🏷️ Hub Desk / Register Tag ID (Optional)</label>
+            <input type="text" id="hubTagId" class="form-input" placeholder="e.g. Gate-3 Desk / Tag #104" style="background: #ffffff;">
+          </div>
         </div>
 
         <div class="form-group">
@@ -144,7 +163,7 @@ const firebaseConfig = {
 
       <!-- SECTION 2: Location & Time -->
       <div class="section-card">
-        <div class="section-title">2. Location & Time Details</div>
+        <div class="section-title" id="sec2Title">2. Location & Time Details</div>
         <div class="row-2">
           <div class="form-group">
             <label class="form-label">Country</label>
@@ -163,11 +182,11 @@ const firebaseConfig = {
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Specific Area / Last Seen Landmark</label>
+          <label class="form-label" id="landmarkLabel">Specific Area / Last Seen Landmark</label>
           <input type="text" id="locLandmark" class="form-input" placeholder="e.g. Food court near Table 4" required>
         </div>
         <div class="form-group">
-          <label class="form-label">Last Seen Date & Time</label>
+          <label class="form-label" id="timeLabel">Last Seen Date & Time</label>
           <input type="datetime-local" id="lastSeenTime" class="form-input" required>
         </div>
       </div>
@@ -177,17 +196,17 @@ const firebaseConfig = {
         <div class="section-title">3. Contact Information</div>
         
         <div class="form-group">
-          <label class="form-label">Reporter Name (Click to edit)</label>
+          <label class="form-label" id="contactNameLabel">Reporter Name (Click to edit)</label>
           <input type="text" id="contactName" class="form-input" placeholder="Enter name" required style="background:#ffffff;">
         </div>
 
         <div class="form-group">
-          <label class="form-label">Contact Phone (Click to edit)</label>
+          <label class="form-label" id="contactPhoneLabel">Contact Phone (Click to edit)</label>
           <input type="tel" id="contactPhone" class="form-input" placeholder="Enter phone number" required style="background:#ffffff;">
         </div>
       </div>
       <button type="submit" class="btn-submit" id="submitBtn">Search Possible Matches →</button>
-      <button type="button" class="btn-download-a4" onclick="downloadA4Poster()">📄 Download A4 Missing Sheet (PNG)</button>
+      <button type="button" class="btn-download-a4" id="downloadA4Btn" onclick="downloadA4Poster()">📄 Download A4 Missing Sheet (PNG)</button>
     </form>
   </div>
 
@@ -195,8 +214,22 @@ const firebaseConfig = {
     const reportType = localStorage.getItem('foundly_report_type') || 'LOST';
     const badge = document.getElementById('reportTypeBadge');
     badge.textContent = reportType + " REPORT";
+
     if (reportType === 'FOUND') {
       badge.className = 'report-badge badge-found';
+      document.getElementById('mainPageTitle').textContent = 'Submit Found Report';
+      document.getElementById('sec1Title').textContent = '1. What did you find?';
+      document.getElementById('optChild').textContent = '👶 Found Child';
+      document.getElementById('optAdult').textContent = '👤 Found Adult / Elderly';
+      document.getElementById('ageLabel').textContent = 'Approx. Age';
+      document.getElementById('foundCustodyGroup').style.display = 'block';
+      document.getElementById('sec2Title').textContent = '2. Found Location & Time Details';
+      document.getElementById('landmarkLabel').textContent = 'Found Location / Gate / Landmark';
+      document.getElementById('locLandmark').placeholder = 'e.g. Gate 2 Security / Food Court Table 4';
+      document.getElementById('timeLabel').textContent = 'Found Date & Time';
+      document.getElementById('contactNameLabel').textContent = 'Finder / Hub Officer Name (Click to edit)';
+      document.getElementById('contactPhoneLabel').textContent = 'Finder / Help Desk Phone (Click to edit)';
+      document.getElementById('downloadA4Btn').textContent = '📄 Download A4 Found Notice (PNG)';
     }
 
     document.getElementById('contactName').value = localStorage.getItem('foundly_user_name') || '';
@@ -204,7 +237,7 @@ const firebaseConfig = {
     const phone = localStorage.getItem('foundly_raw_phone') || '';
     document.getElementById('contactPhone').value = (code + " " + phone).trim();
 
-    const categoryItems = {
+    const categoryItemsLost = {
       "Person - Child": ["Missing Boy (Child)", "Missing Girl (Child)", "Infant / Toddler"],
       "Person - Adult/Elderly": ["Adult Male", "Adult Female", "Elderly Grandfather", "Elderly Grandmother"],
       "Pets": ["German Shepherd Dog", "Labrador Dog", "Cute Cat", "Talking Parrot", "Rabbit", "Other Pet"],
@@ -214,6 +247,18 @@ const firebaseConfig = {
       "Keys": ["Car Keys (Remote)", "Bike / Scooter Keys", "House Main Door Keys", "Office Keys Bundle"],
       "Documents": ["Aadhaar Card", "PAN Card", "Driving License", "Passport", "College ID Card", "ATM Debit / Credit Card", "Office ID Card"],
       "Other": ["Spectacles / Glasses", "Clothing Jacket / Hoodie", "Sports Equipment", "Water Bottle / Flask", "Other Valuable Item"]
+    };
+
+    const categoryItemsFound = {
+      "Person - Child": ["Found Boy (Child)", "Found Girl (Child)", "Found Infant / Toddler"],
+      "Person - Adult/Elderly": ["Found Adult Male", "Found Adult Female", "Found Elderly Grandfather", "Found Elderly Grandmother"],
+      "Pets": categoryItemsLost["Pets"],
+      "Electronics": categoryItemsLost["Electronics"],
+      "Jewelry": categoryItemsLost["Jewelry"],
+      "Bags & Wallets": categoryItemsLost["Bags & Wallets"],
+      "Keys": categoryItemsLost["Keys"],
+      "Documents": categoryItemsLost["Documents"],
+      "Other": categoryItemsLost["Other"]
     };
 
     function updateFormBasedOnCategory() {
@@ -231,8 +276,9 @@ const firebaseConfig = {
       
       if (!category) return;
 
-      if (categoryItems[category]) {
-        categoryItems[category].forEach(itemName => {
+      const activeList = reportType === 'FOUND' ? categoryItemsFound : categoryItemsLost;
+      if (activeList[category]) {
+        activeList[category].forEach(itemName => {
           const opt = document.createElement('option');
           opt.value = itemName;
           opt.textContent = itemName;
@@ -243,7 +289,9 @@ const firebaseConfig = {
       if (category.startsWith('Person')) {
         itemNameLabel.textContent = "Select Person Profile / Title";
         personDetailsGroup.style.display = 'grid';
-        rewardGroup.style.display = 'block';
+        if (reportType === 'LOST') {
+          rewardGroup.style.display = 'block';
+        }
         conditionSelect.innerHTML = `
           <option value="Healthy">Healthy</option>
           <option value="Injured">Injured / Needs Medical Help</option>
@@ -315,6 +363,17 @@ const firebaseConfig = {
       }
     }
 
+    function buildCombinedDescription() {
+      let baseDesc = document.getElementById('itemDesc').value.trim();
+      if (reportType === 'FOUND') {
+        const custody = document.getElementById('custodyLocation').value;
+        const tag = document.getElementById('hubTagId').value.trim();
+        const custodyNote = tag ? `[Custody: ${custody} | Tag: ${tag}]` : `[Custody: ${custody}]`;
+        return baseDesc ? `${custodyNote} ${baseDesc}` : custodyNote;
+      }
+      return baseDesc;
+    }
+
     function downloadA4Poster() {
       const cat = document.getElementById('itemCategory').value;
       const name = document.getElementById('itemName').value;
@@ -330,8 +389,8 @@ const firebaseConfig = {
         condition: document.getElementById('itemCondition').value,
         age: document.getElementById('personAge').value,
         gender: document.getElementById('personGender').value,
-        reward: document.getElementById('rewardAmount').value,
-        desc: document.getElementById('itemDesc').value.trim(),
+        reward: reportType === 'LOST' ? document.getElementById('rewardAmount').value : '',
+        desc: buildCombinedDescription(),
         country: document.getElementById('locCountry').value,
         city: document.getElementById('locCity').value.trim(),
         landmark: document.getElementById('locLandmark').value.trim(),
@@ -363,9 +422,9 @@ const firebaseConfig = {
       ctx.fillRect(innerX, pad + 24, innerW, 74);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = '900 36px sans-serif';
+      ctx.font = '900 34px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(report.type === 'FOUND' ? 'FOUND ITEM / PERSON' : 'MISSING', canvas.width / 2, pad + 73);
+      ctx.fillText(report.type === 'FOUND' ? 'FOUND ITEM / PERSON NOTICE' : 'MISSING', canvas.width / 2, pad + 73);
 
       const isUrgent = report.category.startsWith('Person');
       const tagText = isUrgent ? `URGENT • ${report.category.toUpperCase()}` : `CATEGORY: ${report.category.toUpperCase()}`;
@@ -428,7 +487,7 @@ const firebaseConfig = {
         curY += 38;
 
         curY = drawWrappedRow('Condition:', report.condition, tableX, curY, tableW);
-       if ((report.category.startsWith('Person') || report.category === 'Pets') && (report.age || report.gender)) {
+        if ((report.category.startsWith('Person') || report.category === 'Pets') && (report.age || report.gender)) {
           const ageGender = [report.age ? `${report.age} Yrs` : '', report.gender || ''].filter(Boolean).join(' • ');
           curY = drawWrappedRow('Age / Gender:', ageGender, tableX, curY, tableW);
         }
@@ -445,13 +504,15 @@ const firebaseConfig = {
         ctx.stroke();
 
         const locFull = [report.landmark, report.city, report.country].filter(Boolean).join(', ');
-        fullY = drawWrappedRow('Last Seen Location:', locFull, innerX, fullY, innerW);
+        const locHeading = report.type === 'FOUND' ? 'Found Location:' : 'Last Seen Location:';
+        fullY = drawWrappedRow(locHeading, locFull, innerX, fullY, innerW);
 
         const seenTime = report.lastSeenTime ? new Date(report.lastSeenTime).toLocaleString() : new Date().toLocaleDateString();
-        fullY = drawWrappedRow('Last Seen Date & Time:', seenTime, innerX, fullY, innerW);
+        const timeHeading = report.type === 'FOUND' ? 'Found Date & Time:' : 'Last Seen Date & Time:';
+        fullY = drawWrappedRow(timeHeading, seenTime, innerX, fullY, innerW);
 
         if (report.desc) {
-          fullY = drawWrappedRow('Identifying Marks / Details:', report.desc, innerX, fullY, innerW);
+          fullY = drawWrappedRow('Custody & Identifying Details:', report.desc, innerX, fullY, innerW);
         }
 
         const footerY = canvas.height - pad - 115;
@@ -467,7 +528,10 @@ const firebaseConfig = {
         ctx.textAlign = 'center';
         ctx.fillStyle = themeColor;
         ctx.font = 'bold 17px sans-serif';
-        ctx.fillText('IF FOUND OR SEEN, PLEASE CONTACT IMMEDIATELY:', canvas.width / 2, footerY + 34);
+        const footerTitle = report.type === 'FOUND'
+          ? 'OWNER / FAMILY CAN CLAIM BY CONTACTING:'
+          : 'IF FOUND OR SEEN, PLEASE CONTACT IMMEDIATELY:';
+        ctx.fillText(footerTitle, canvas.width / 2, footerY + 34);
 
         ctx.fillStyle = '#0f172a';
         ctx.font = 'bold 26px sans-serif';
@@ -475,11 +539,11 @@ const firebaseConfig = {
 
         ctx.fillStyle = '#64748b';
         ctx.font = '14px sans-serif';
-        ctx.fillText('Official A4 Missing Sheet • Generated via Foundly App', canvas.width / 2, footerY + 98);
+        ctx.fillText('Official A4 Sheet • Generated via FoundlyGlobal App', canvas.width / 2, footerY + 98);
 
         const link = document.createElement('a');
         const safeName = report.name.replace(/[^a-z0-9]/gi, '_');
-        link.download = `Foundly_A4_${safeName}.png`;
+        link.download = `Foundly_A4_${report.type}_${safeName}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
       };
@@ -513,8 +577,10 @@ const firebaseConfig = {
         condition: document.getElementById('itemCondition').value,
         age: document.getElementById('personAge') ? document.getElementById('personAge').value : '',
         gender: document.getElementById('personGender') ? document.getElementById('personGender').value : '',
-        reward: document.getElementById('rewardAmount') ? document.getElementById('rewardAmount').value : '',
-        desc: document.getElementById('itemDesc').value.trim(),
+        reward: (reportType === 'LOST' && document.getElementById('rewardAmount')) ? document.getElementById('rewardAmount').value : '',
+        custody: reportType === 'FOUND' ? document.getElementById('custodyLocation').value : '',
+        hubTag: reportType === 'FOUND' ? document.getElementById('hubTagId').value.trim() : '',
+        desc: buildCombinedDescription(),
         country: document.getElementById('locCountry').value,
         city: document.getElementById('locCity').value.trim(),
         landmark: document.getElementById('locLandmark').value.trim(),
