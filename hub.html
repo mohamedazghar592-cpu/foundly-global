@@ -11,14 +11,14 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
   <script>
-   const firebaseConfig = {
-  apiKey: "AIzaSyBHE2C5oePcMjvqH8Hd8dvBdbEcPMTKLmU",
-  authDomain: "foundlyglobal.firebaseapp.com",
-  projectId: "foundlyglobal",
-  storageBucket: "foundlyglobal.firebasestorage.app",
-  messagingSenderId: "281291658460",
-  appId: "1:281291658460:web:7c01f664112d75531f1019"
-};
+    const firebaseConfig = {
+      apiKey: "AIzaSyBHE2C5oePcMjvqH8Hd8dvBdbEcPMTKLmU",
+      authDomain: "foundlyglobal.firebaseapp.com",
+      projectId: "foundlyglobal",
+      storageBucket: "foundlyglobal.firebasestorage.app",
+      messagingSenderId: "281291658460",
+      appId: "1:281291658460:web:7c01f664112d75531f1019"
+    };
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
   </script>
@@ -61,12 +61,9 @@
     .btn-amber { background: #f59e0b; color: #0f172a; }
     .btn-green { background: #10b981; color: #ffffff; }
     .btn-blue { background: #2563eb; color: #ffffff; }
-    .btn-outline { background: transparent; border: 1px solid #475569; color: #cbd5e1; }
+    .btn-sky { background: #0284c7; color: #ffffff; }
 
-    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .alert-box { margin-top: 10px; padding: 11px; border-radius: 10px; font-size: 12.5px; font-weight: 700; display: none; }
-    .alert-red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid #ef4444; display: block; }
-    .alert-green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid #10b981; display: block; }
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 
     .report-row {
       background: #0f172a; border: 1px solid #334155; border-radius: 12px;
@@ -85,7 +82,7 @@
     <!-- SECTION 1: COMMERCIAL PARTNER LOGIN -->
     <div id="hubLoginView" class="card">
       <h2>Partner Reception Login</h2>
-      <p>Dedicated desk portal for Hotels, Malls, Airports, Transport Desks & Mobile Shops.</p>
+      <p>Dedicated desk portal for Hotels, Malls, Airports, Transport Desks & Events.</p>
 
       <div class="form-group">
         <label>Organization / Hub Name</label>
@@ -98,7 +95,6 @@
           <option value="Hotel / Resort">Hotel / Resort Reception</option>
           <option value="Shopping Mall">Shopping Mall Customer Service</option>
           <option value="Airport / Station">Airport / Railway / Bus Hub</option>
-          <option value="Mobile Shop">Mobile Shop (Safe-Buy Verification)</option>
           <option value="Mosque / Event">Mosque / Event Lost & Found</option>
         </select>
       </div>
@@ -129,24 +125,15 @@
       </div>
 
       <div class="action-grid">
-        <button class="btn btn-green" onclick="logHubFoundItem()">+ Log Found Item</button>
-        <a href="poster.html" class="btn btn-blue">🖨️ Print Reception QR</a>
+        <button class="btn btn-green" onclick="logHubFound('ITEM')">+ Log Found Item</button>
+        <button class="btn btn-sky" onclick="logHubFound('PERSON')">+ Log Found Person</button>
       </div>
 
-      <!-- Second-Hand / Customer IMEI Verification Tool -->
-      <div class="card">
-        <h2>🔍 Verify Customer Phone IMEI</h2>
-        <p>Before accepting or buying a used phone at your shop/desk, dial <strong>*#06#</strong> and verify if it was reported missing.</p>
-        <div class="form-group">
-          <input type="text" id="hubImeiInput" maxlength="15" placeholder="Enter 15-digit IMEI number..." />
-        </div>
-        <button class="btn btn-amber" onclick="checkHubImei()">Verify IMEI Status</button>
-        <div id="hubImeiResult" class="alert-box"></div>
-      </div>
+      <a href="poster.html" class="btn btn-blue" style="margin-bottom:16px;">🖨️ Print Reception QR</a>
 
       <!-- Hub Logged Items -->
       <div class="card">
-        <h2>📦 Items Logged by This Desk</h2>
+        <h2>📦 Items & Persons Logged by This Desk</h2>
         <div id="hubItemsList">
           <p>Loading desk inventory...</p>
         </div>
@@ -195,7 +182,6 @@
         }
 
         localStorage.setItem('foundly_hub_session', JSON.stringify(hubData));
-        // Also set standard report keys so report.html works seamlessly
         localStorage.setItem('foundly_user_name', hubData.name);
         localStorage.setItem('foundly_user_phone', hubData.phone);
         localStorage.setItem('foundly_raw_phone', hubData.phone.replace(/\D/g, ''));
@@ -205,36 +191,10 @@
       }
     }
 
-    function logHubFoundItem() {
+    function logHubFound(mode) {
       localStorage.setItem('foundly_report_type', 'FOUND');
+      localStorage.setItem('foundly_report_mode', mode);
       window.location.href = 'report.html';
-    }
-
-    async function checkHubImei() {
-      const imei = document.getElementById('hubImeiInput').value.replace(/\D/g, '');
-      const box = document.getElementById('hubImeiResult');
-      if (imei.length < 14) {
-        box.className = "alert-box alert-red";
-        box.textContent = "Please enter a valid 15-digit IMEI.";
-        return;
-      }
-      box.style.display = "block";
-      box.textContent = "Checking FoundlyGlobal Registry...";
-
-      try {
-        const doc = await db.collection("safe_devices").doc(imei).get();
-        if (doc.exists && doc.data().status === "REPORTED_MISSING") {
-          const d = doc.data();
-          box.className = "alert-box alert-red";
-          box.innerHTML = `⚠️ ALERT: Reported Missing (${d.model}). Owner Contact: ${d.ownerPhone}`;
-        } else {
-          box.className = "alert-box alert-green";
-          box.textContent = "✅ CLEAN: No missing report found for this IMEI.";
-        }
-      } catch (e) {
-        box.className = "alert-box alert-red";
-        box.textContent = "Error: " + e.message;
-      }
     }
 
     async function loadHubItems() {
@@ -242,7 +202,7 @@
       try {
         const snap = await db.collection("reports").where("contactPhone", "==", hubData.phone).get();
         if (snap.empty) {
-          list.innerHTML = `<p style="margin-bottom:0;">No found items logged by this desk yet.</p>`;
+          list.innerHTML = `<p style="margin-bottom:0;">No found items or persons logged by this desk yet.</p>`;
           return;
         }
         list.innerHTML = "";
@@ -265,7 +225,7 @@
     }
 
     async function deleteHubItem(id) {
-      if (!confirm("Confirm item handed over to verified owner? This will close the listing.")) return;
+      if (!confirm("Confirm handed over to verified owner/family? This will close the listing.")) return;
       await db.collection("reports").doc(id).delete();
       loadHubItems();
     }

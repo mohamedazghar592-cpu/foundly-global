@@ -70,7 +70,7 @@
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
-    /* 3-Dots Dropdown Menu (Play Store Compliance) */
+    /* 3-Dots Dropdown Menu */
     .dots-menu {
       position: absolute; top: 52px; right: 14px; width: 235px;
       background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
@@ -115,29 +115,36 @@
       display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0;
     }
 
-    /* 3 Side-by-Side Action Cards */
-    .action-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 16px; }
+    /* Section Label for Cards */
+    .grid-label {
+      font-size: 11.5px; font-weight: 800; color: #475569; text-transform: uppercase;
+      letter-spacing: 0.4px; margin: 10px 0 6px 2px; display: flex; align-items: center; gap: 5px;
+    }
+
+    /* 2x2 Action Grids (Separate Items & Humans) */
+    .action-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
     .smart-tile {
-      border-radius: 18px; padding: 14px 10px 12px; color: #ffffff;
+      border-radius: 18px; padding: 14px 12px; color: #ffffff;
       text-decoration: none; border: none; cursor: pointer;
       display: flex; flex-direction: column; justify-content: space-between;
-      text-align: center; position: relative; transition: transform 0.12s ease;
-      min-height: 138px;
+      text-align: left; position: relative; transition: transform 0.12s ease;
+      min-height: 114px;
     }
     .smart-tile:active { transform: scale(0.97); }
-    .tile-lost { background: linear-gradient(155deg, #f43f5e 0%, #dc2626 100%); box-shadow: 0 8px 18px rgba(225, 29, 72, 0.22); }
-    .tile-found { background: linear-gradient(155deg, #22c55e 0%, #15803d 100%); box-shadow: 0 8px 18px rgba(22, 163, 74, 0.22); }
-    .tile-imei { background: linear-gradient(155deg, #0ea5e9 0%, #1d4ed8 100%); box-shadow: 0 8px 18px rgba(29, 78, 216, 0.22); }
+    .tile-lost { background: linear-gradient(155deg, #f43f5e 0%, #dc2626 100%); box-shadow: 0 6px 16px rgba(225, 29, 72, 0.2); }
+    .tile-found { background: linear-gradient(155deg, #22c55e 0%, #15803d 100%); box-shadow: 0 6px 16px rgba(22, 163, 74, 0.2); }
+    .tile-missing-person { background: linear-gradient(155deg, #f97316 0%, #c2410c 100%); box-shadow: 0 6px 16px rgba(234, 88, 12, 0.22); }
+    .tile-found-person { background: linear-gradient(155deg, #0ea5e9 0%, #1d4ed8 100%); box-shadow: 0 6px 16px rgba(29, 78, 216, 0.22); }
 
     .tile-icon-box {
-      width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,0.22);
-      display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 8px;
+      width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,0.22);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 8px;
     }
-    .smart-tile h3 { font-size: 13.5px; font-weight: 800; line-height: 1.2; margin-bottom: 4px; }
-    .smart-tile p { font-size: 10px; opacity: 0.9; line-height: 1.25; }
+    .smart-tile h3 { font-size: 14.5px; font-weight: 800; line-height: 1.2; margin-bottom: 2px; }
+    .smart-tile p { font-size: 11px; opacity: 0.92; line-height: 1.25; }
 
     /* Section Header & 3 Mini Stat Pills */
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 10px; }
     .section-title { font-size: 15.5px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 6px; }
     .report-count { font-size: 11.5px; font-weight: 700; background: #e0e7ff; color: #1d4ed8; padding: 3px 10px; border-radius: 12px; }
 
@@ -160,7 +167,6 @@
     .report-badge { font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.2px; }
     .badge-lost { background: #fee2e2; color: #dc2626; }
     .badge-found { background: #dcfce7; color: #16a34a; }
-    .badge-safe { background: #dcfce7; color: #15803d; }
 
     .report-body { display: flex; gap: 12px; align-items: center; margin-bottom: 11px; }
     .report-thumb { width: 58px; height: 58px; border-radius: 12px; object-fit: cover; background: #f1f5f9; border: 1px solid #e2e8f0; flex-shrink: 0; }
@@ -174,7 +180,7 @@
 
     .empty-card { background: #ffffff; border-radius: 18px; padding: 26px 18px; text-align: center; border: 1px solid #e2e8f0; color: #64748b; font-size: 13px; line-height: 1.5; }
 
-    /* Views & Smart Bottom Navigation with Center + */
+    /* Views & Bottom Navigation */
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
@@ -185,8 +191,8 @@
       z-index: 200; box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
     }
     .bottom-nav-inner {
-      width: 100%; max-width: 480px; display: grid; grid-template-columns: 1fr 1fr auto 1fr 1fr;
-      align-items: center; padding: 6px 8px 8px;
+      width: 100%; max-width: 480px; display: grid; grid-template-columns: 1fr auto 1fr 1fr;
+      align-items: center; padding: 6px 14px 8px; gap: 6px;
     }
     .nav-btn {
       background: none; border: none; display: flex; flex-direction: column; align-items: center;
@@ -214,16 +220,12 @@
       padding: 18px; box-shadow: 0 16px 36px rgba(0,0,0,0.2);
     }
 
-    /* Profile, IMEI & Rules Cards */
+    /* Profile & Rules Cards */
     .info-card { background: #ffffff; border-radius: 18px; padding: 16px; margin-bottom: 14px; border: 1px solid #e2e8f0; }
     .info-card h3 { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
     .info-card p, .info-card li { font-size: 13px; color: #475569; line-height: 1.55; }
     .info-card ul { padding-left: 18px; margin-top: 6px; }
     .info-card li { margin-bottom: 6px; }
-
-    .tracker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .btn-tracker { display: block; text-align: center; padding: 10px 8px; border-radius: 10px; font-size: 12.5px; font-weight: 700; text-decoration: none; color: #fff; background: #2563eb; }
-    .btn-tracker.apple { background: #0f172a; }
 
     .profile-avatar { width: 64px; height: 64px; border-radius: 50%; background: #eff6ff; color: #2563eb; font-size: 26px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; border: 2px solid #bfdbfe; }
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; text-align: center; }
@@ -236,13 +238,7 @@
     .form-input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; color: #0f172a; background: #fff; }
     .form-input:disabled { background: #f1f5f9; color: #64748b; }
     .btn-primary { width: 100%; background: #2563eb; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
-    .btn-success { width: 100%; background: #10b981; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
     .btn-danger-outline { width: 100%; background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px; }
-
-    .device-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-top: 10px; }
-    .imei-alert-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; display: none; }
-    .imei-alert-red { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; display: block; }
-    .imei-alert-green { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; display: block; }
 
     /* Accordion for Rules, About & Legal */
     details.legal-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
@@ -270,7 +266,7 @@
         <button class="btn-dots" id="dotsMenuBtn" onclick="toggleDotsMenu(event)" aria-label="More Options">⋮</button>
       </div>
 
-      <!-- 3-Dots Dropdown Menu (Google Play Store Compliance) -->
+      <!-- 3-Dots Dropdown Menu -->
       <div class="dots-menu" id="dotsDropdownMenu">
         <button class="menu-item" onclick="openMenuAction('profile')">⚙️ General & Account Settings</button>
         <button class="menu-item" onclick="openMenuAction('rules', 'sec-rules')">🛡️ Safety & Community Rules</button>
@@ -302,29 +298,42 @@
         <div class="hero-globe">🌍</div>
       </div>
 
-      <!-- 3 Smart Action Cards (Same Existing Functions) -->
-      <div class="action-grid-3">
-        <a href="#" onclick="startReport('LOST')" class="smart-tile tile-lost">
+      <!-- ITEMS SECTION (Electronics, Pets, Jewelry, Others) -->
+      <div class="grid-label">📦 Lost & Found Items</div>
+      <div class="action-grid-2">
+        <button onclick="startReport('LOST', 'ITEM')" class="smart-tile tile-lost">
           <div class="tile-icon-box">🚨</div>
           <div>
             <h3>I Lost Something</h3>
-            <p>Report item, phone or person</p>
+            <p>Electronics, Pets, Jewelry, Others</p>
           </div>
-        </a>
+        </button>
 
-        <a href="#" onclick="startReport('FOUND')" class="smart-tile tile-found">
+        <button onclick="startReport('FOUND', 'ITEM')" class="smart-tile tile-found">
           <div class="tile-icon-box">🤝</div>
           <div>
             <h3>I Found Something</h3>
-            <p>Help return safely</p>
+            <p>Help return a found item</p>
           </div>
-        </a>
+        </button>
+      </div>
 
-        <button onclick="switchTab('imei')" class="smart-tile tile-imei">
-          <div class="tile-icon-box">📱</div>
+      <!-- HUMAN / MISSING PERSON SECTION -->
+      <div class="grid-label">🧑‍🤝‍🧑 Missing & Found Persons</div>
+      <div class="action-grid-2">
+        <button onclick="startReport('LOST', 'PERSON')" class="smart-tile tile-missing-person">
+          <div class="tile-icon-box">🆘</div>
           <div>
-            <h3>IMEI Services</h3>
-            <p>Save & verify phone IMEI</p>
+            <h3>Missing Person</h3>
+            <p>Report a missing child or adult</p>
+          </div>
+        </button>
+
+        <button onclick="startReport('FOUND', 'PERSON')" class="smart-tile tile-found-person">
+          <div class="tile-icon-box">🫂</div>
+          <div>
+            <h3>I Found Person</h3>
+            <p>Help reunite with family</p>
           </div>
         </button>
       </div>
@@ -342,11 +351,11 @@
         </div>
         <div class="mini-stat-card ms-red">
           <strong id="homeStatLost">0</strong>
-          <span>Lost Items</span>
+          <span>Lost / Missing</span>
         </div>
         <div class="mini-stat-card ms-green">
           <strong id="homeStatFound">0</strong>
-          <span>Found Items</span>
+          <span>Found</span>
         </div>
       </div>
 
@@ -355,45 +364,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: WHERE IS MY PHONE & SAFE IMEI -->
-    <div id="tab-imei" class="tab-view">
-      <div class="info-card">
-        <h3>🛰️ Live Official Phone Trackers</h3>
-        <p>Logged in from another phone or PC? Locate, ring, or lock your lost device immediately via official trackers:</p>
-        <div class="tracker-grid">
-          <a href="https://www.google.com/android/find" target="_blank" class="btn-tracker">Android Find Hub</a>
-          <a href="https://www.icloud.com/find" target="_blank" class="btn-tracker apple">Apple Find My</a>
-        </div>
-      </div>
-
-      <div class="info-card">
-        <h3>🔍 Second-Hand Phone IMEI Check</h3>
-        <p style="margin-bottom: 10px;">Buying a used phone? Dial <strong>*#06#</strong> on the phone and enter its 15-digit IMEI below to verify if it was reported missing on FoundlyGlobal.</p>
-        <div class="form-group">
-          <input type="text" id="verifyImeiInput" class="form-input" maxlength="15" placeholder="Enter 15-digit IMEI to verify...">
-        </div>
-        <button onclick="verifySecondHandImei()" class="btn-primary">Check Missing Status</button>
-        <div id="verifyImeiResult" class="imei-alert-box"></div>
-      </div>
-
-      <div class="info-card">
-        <h3>🔐 My Safe IMEI Vault (Optional)</h3>
-        <p style="margin-bottom: 10px;">Save your phone's IMEI voluntarily. It remains <strong>SAFE (Private)</strong> and will only appear in missing alerts if you report it lost.</p>
-        <div class="form-group">
-          <label>Phone Brand & Model</label>
-          <input type="text" id="vaultPhoneModel" class="form-input" placeholder="e.g. Samsung Galaxy S26 Ultra">
-        </div>
-        <div class="form-group">
-          <label>15-Digit IMEI (Dial *#06#)</label>
-          <input type="text" id="vaultPhoneImei" class="form-input" maxlength="15" placeholder="e.g. 354891092837465">
-        </div>
-        <button onclick="saveSafeImei()" class="btn-success">Save to My Safe Vault</button>
-
-        <div id="mySavedDevicesList"></div>
-      </div>
-    </div>
-
-    <!-- TAB 3: USER PROFILE & GENERAL SETTINGS -->
+    <!-- TAB 2: USER PROFILE & GENERAL SETTINGS -->
     <div id="tab-profile" class="tab-view">
       <div class="info-card" style="text-align: center;">
         <div class="profile-avatar" id="profileInitials">U</div>
@@ -407,7 +378,7 @@
           </div>
           <div class="stat-box">
             <strong id="statLost" style="color: #dc2626;">0</strong>
-            <span>Lost</span>
+            <span>Lost / Missing</span>
           </div>
           <div class="stat-box">
             <strong id="statFound" style="color: #16a34a;">0</strong>
@@ -436,7 +407,7 @@
       </div>
     </div>
 
-    <!-- TAB 4: RULES, ABOUT US, PRIVACY & CONTACT -->
+    <!-- TAB 3: RULES, ABOUT US, PRIVACY & CONTACT -->
     <div id="tab-rules" class="tab-view">
       <div class="section-header">
         <div class="section-title">About, Safety Rules & Legal</div>
@@ -445,8 +416,8 @@
       <details class="legal-item" id="sec-about" open>
         <summary>ℹ️ About Us — FoundlyGlobal</summary>
         <div class="legal-content">
-          <p><strong>FoundlyGlobal</strong> is a smart Lost & Found, Missing Person, and Safe IMEI recovery network built for airports, metro stations, malls, hotels, and Hajj & Umrah hubs worldwide.</p>
-          <p style="margin-top: 6px;">Our mission is to replace slow manual lost-and-found registers with real-time matching, instant printable A4 notices, and safe device verification.</p>
+          <p><strong>FoundlyGlobal</strong> is a smart Lost & Found and Missing Person recovery network built for airports, metro stations, malls, hotels, and Hajj & Umrah hubs worldwide.</p>
+          <p style="margin-top: 6px;">Our mission is to replace slow manual lost-and-found registers with real-time matching and instant printable A4 notices.</p>
         </div>
       </details>
 
@@ -454,10 +425,10 @@
         <summary>📖 How Foundly Works (User Guide)</summary>
         <div class="legal-content">
           <ul>
-            <li><strong>1. Submit a Report:</strong> Tap <em>"I Lost Something"</em> or <em>"I Found Something"</em>, add a clear photo, item title, and last seen area.</li>
+            <li><strong>1. Choose the Right Report:</strong> Use <em>"I Lost Something"</em> / <em>"I Found Something"</em> for items (Electronics, Pets, Jewelry, Others), and <em>"Missing Person"</em> / <em>"I Found Person"</em> for humans.</li>
             <li><strong>2. Smart Matching:</strong> Tap <em>"Check Matches"</em> on your report card to view opposite reports in the same category across all locations.</li>
-            <li><strong>3. Safe IMEI Vault:</strong> Save your phone IMEI privately. Only when you tap <em>"I Lost This Phone"</em> does it move to missing alerts and generate an A4 report.</li>
-            <li><strong>4. Close Report:</strong> Once your item is recovered, delete your report or mark your phone as recovered.</li>
+            <li><strong>3. Download A4 Poster:</strong> For missing items or persons, download an instant official A4 printable sheet to share locally.</li>
+            <li><strong>4. Close Report:</strong> Once recovered or reunited, delete your report from your dashboard.</li>
           </ul>
         </div>
       </details>
@@ -467,9 +438,9 @@
         <div class="legal-content">
           <ul>
             <li><strong>Meet in Public Places:</strong> Always exchange items at safe, crowded public spots (police station, mall, metro station, or bank).</li>
-            <li><strong>Verify Ownership First:</strong> Before handing over a found item, ask the claimant for proof (purchase bill, IMEI/serial number, or unique marks).</li>
+            <li><strong>Verify Ownership First:</strong> Before handing over a found item, ask the claimant for proof (purchase bill, serial number, or unique marks).</li>
             <li><strong>No Advance Payments:</strong> Never send money online for courier charges or rewards before seeing and verifying your item in person.</li>
-            <li><strong>Missing Persons:</strong> Always inform local police authorities immediately alongside posting on Foundly.</li>
+            <li><strong>Missing Persons:</strong> Always inform local police authorities immediately alongside posting on FoundlyGlobal.</li>
           </ul>
         </div>
       </details>
@@ -477,8 +448,7 @@
       <details class="legal-item" id="sec-privacy">
         <summary>🔒 Privacy Policy</summary>
         <div class="legal-content">
-          <p><strong>Information We Collect:</strong> FoundlyGlobal collects your name, mobile number, uploaded item/person photos, optional voluntarily entered IMEI numbers, and last seen location solely to match lost and found reports.</p>
-          <p style="margin-top: 6px;"><strong>How Data is Used:</strong> Saved IMEI numbers remain private until you explicitly report a device missing. We never sell or rent your personal data to third-party advertisers.</p>
+          <p><strong>Information We Collect:</strong> FoundlyGlobal collects your name, mobile number, uploaded item/person photos, and last seen location solely to match lost and found reports.</p>
           <p style="margin-top: 6px;"><strong>Data Deletion:</strong> You can delete individual reports anytime from your dashboard or permanently erase all your account data from the Profile tab or 3-dots menu.</p>
         </div>
       </details>
@@ -515,26 +485,28 @@
         <button onclick="document.getElementById('quickReportModal').classList.remove('open')" style="background:none; border:none; font-size:20px; cursor:pointer;">✕</button>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <button onclick="startReport('LOST')" style="background:#fef2f2; border:1px solid #fecaca; color:#dc2626; padding:16px 10px; border-radius:14px; font-weight:800; font-size:14px; cursor:pointer;">
-          🚨<br>I Lost Something
+        <button onclick="startReport('LOST', 'ITEM')" style="background:#fef2f2; border:1px solid #fecaca; color:#dc2626; padding:14px 10px; border-radius:14px; font-weight:800; font-size:13px; cursor:pointer;">
+          🚨<br>I Lost Item
         </button>
-        <button onclick="startReport('FOUND')" style="background:#f0fdf4; border:1px solid #bbf7d0; color:#15803d; padding:16px 10px; border-radius:14px; font-weight:800; font-size:14px; cursor:pointer;">
-          🤝<br>I Found Something
+        <button onclick="startReport('FOUND', 'ITEM')" style="background:#f0fdf4; border:1px solid #bbf7d0; color:#15803d; padding:14px 10px; border-radius:14px; font-weight:800; font-size:13px; cursor:pointer;">
+          🤝<br>I Found Item
+        </button>
+        <button onclick="startReport('LOST', 'PERSON')" style="background:#fff7ed; border:1px solid #fed7aa; color:#c2410c; padding:14px 10px; border-radius:14px; font-weight:800; font-size:13px; cursor:pointer;">
+          🆘<br>Missing Person
+        </button>
+        <button onclick="startReport('FOUND', 'PERSON')" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; padding:14px 10px; border-radius:14px; font-weight:800; font-size:13px; cursor:pointer;">
+          🫂<br>I Found Person
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Smart Bottom Navigation (4 App Tabs + Center +) -->
+  <!-- Smart Bottom Navigation (Home, +, Profile, Rules) -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
         <span class="nav-icon">🏠</span>
         <span>Home</span>
-      </button>
-      <button class="nav-btn" id="nav-imei" onclick="switchTab('imei')">
-        <span class="nav-icon">📱</span>
-        <span>Safe IMEI</span>
       </button>
       <button class="nav-fab" onclick="document.getElementById('quickReportModal').classList.add('open')" aria-label="New Report">+</button>
       <button class="nav-btn" id="nav-profile" onclick="switchTab('profile')">
@@ -599,7 +571,6 @@
       document.getElementById('tab-' + tabName).classList.add('active');
       document.getElementById('nav-' + tabName).classList.add('active');
       window.scrollTo(0, 0);
-      if (tabName === 'imei') loadSafeDevices();
     }
 
     function saveProfileName() {
@@ -614,157 +585,12 @@
       alert("Profile updated successfully!");
     }
 
-    function startReport(type) {
+    // Now passes both type (LOST/FOUND) and mode (ITEM/PERSON) to report.html
+    function startReport(type, mode) {
       localStorage.setItem('foundly_report_type', type);
+      localStorage.setItem('foundly_report_mode', mode);
+      document.getElementById('quickReportModal').classList.remove('open');
       window.location.href = 'report.html';
-    }
-
-    // ================= SAFE IMEI VAULT & SECOND-HAND CHECK =================
-    async function saveSafeImei() {
-      const model = document.getElementById('vaultPhoneModel').value.trim();
-      const imei = document.getElementById('vaultPhoneImei').value.replace(/\D/g, '');
-      if (!model || imei.length < 14) {
-        alert("Please enter your Phone Model and a valid 15-digit IMEI number.");
-        return;
-      }
-      if (!userPhone && !fullPhone) {
-        alert("Please log in first to save your device to your Safe Vault.");
-        return;
-      }
-      try {
-        await db.collection("safe_devices").doc(imei).set({
-          imei: imei,
-          model: model,
-          ownerName: userName,
-          ownerPhone: fullPhone,
-          rawPhone: userPhone,
-          status: "SAFE",
-          createdAt: Date.now()
-        });
-        document.getElementById('vaultPhoneModel').value = "";
-        document.getElementById('vaultPhoneImei').value = "";
-        alert("Saved to your Safe Vault! Status is SAFE (Private) until you report it lost.");
-        loadSafeDevices();
-      } catch (e) {
-        alert("Error saving device: " + e.message);
-      }
-    }
-
-    async function loadSafeDevices() {
-      const container = document.getElementById('mySavedDevicesList');
-      if (!userPhone) {
-        container.innerHTML = `<p style="margin-top:12px; font-size:12px; color:#64748b;">Log in with your mobile number to view your saved devices.</p>`;
-        return;
-      }
-      try {
-        const snap = await db.collection("safe_devices").where("rawPhone", "==", userPhone).get();
-        if (snap.empty) {
-          container.innerHTML = `<p style="margin-top:12px; font-size:12px; color:#64748b;">No devices saved in your vault yet.</p>`;
-          return;
-        }
-        container.innerHTML = "";
-        snap.forEach(doc => {
-          const d = doc.data();
-          const isMissing = d.status === "REPORTED_MISSING";
-          const div = document.createElement('div');
-          div.className = "device-box";
-          div.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span class="report-badge ${isMissing ? 'badge-lost' : 'badge-safe'}">
-                ${isMissing ? '⚠️ REPORTED MISSING' : '🛡️ SAFE (PRIVATE)'}
-              </span>
-              <button onclick="deleteSafeDevice('${d.imei}')" style="background:none; border:none; color:#dc2626; font-size:12px; cursor:pointer;">Remove</button>
-            </div>
-            <div style="font-weight:800; font-size:14px; color:#0f172a;">${d.model}</div>
-            <div style="font-size:12px; color:#475569; margin:3px 0 10px;">IMEI: <strong>${d.imei}</strong></div>
-            ${
-              isMissing
-                ? `<button onclick="markPhoneRecovered('${d.imei}')" class="btn-success">✅ Mark Phone as Recovered</button>`
-                : `<button onclick="reportDeviceLost('${d.imei}', '${d.model.replace(/'/g, "\\'")}')" class="btn-danger-outline" style="margin-top:0;">🚨 I Lost This Phone (Report & A4 PDF)</button>`
-            }
-          `;
-          container.appendChild(div);
-        });
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    async function reportDeviceLost(imei, model) {
-      if (!confirm(`Mark ${model} (IMEI: ${imei}) as LOST/STOLEN? This will alert second-hand buyers and download your Official A4 Missing Report.`)) return;
-      try {
-        await db.collection("safe_devices").doc(imei).update({
-          status: "REPORTED_MISSING",
-          reportedAt: Date.now()
-        });
-
-        const reportPayload = {
-          type: "LOST",
-          category: "Mobile Phone",
-          name: `${model} (IMEI: ${imei})`,
-          desc: `Lost/Missing Mobile Phone. Verified IMEI: ${imei}. Please verify IMEI before purchasing or contact owner immediately.`,
-          contactName: userName,
-          contactPhone: fullPhone,
-          createdAt: Date.now()
-        };
-        const docRef = await db.collection("reports").add(reportPayload);
-        reportPayload.id = docRef.id;
-        window.userReportsMap[docRef.id] = reportPayload;
-
-        loadSafeDevices();
-        loadUserReports();
-        downloadMissingReport(docRef.id);
-      } catch (e) {
-        alert("Error reporting device lost: " + e.message);
-      }
-    }
-
-    async function markPhoneRecovered(imei) {
-      try {
-        await db.collection("safe_devices").doc(imei).update({
-          status: "SAFE",
-          reportedAt: null
-        });
-        alert("Great news! Device status reset to SAFE.");
-        loadSafeDevices();
-      } catch (e) {
-        alert("Error updating status: " + e.message);
-      }
-    }
-
-    async function deleteSafeDevice(imei) {
-      if (!confirm("Remove this device from your Safe Vault?")) return;
-      await db.collection("safe_devices").doc(imei).delete();
-      loadSafeDevices();
-    }
-
-    async function verifySecondHandImei() {
-      const imei = document.getElementById('verifyImeiInput').value.replace(/\D/g, '');
-      const box = document.getElementById('verifyImeiResult');
-      if (imei.length < 14) {
-        box.className = "imei-alert-box imei-alert-red";
-        box.textContent = "Please enter a valid 15-digit IMEI number.";
-        return;
-      }
-      box.className = "imei-alert-box";
-      box.style.display = "block";
-      box.textContent = "Checking FoundlyGlobal Registry...";
-
-      try {
-        const doc = await db.collection("safe_devices").doc(imei).get();
-        if (doc.exists && doc.data().status === "REPORTED_MISSING") {
-          const d = doc.data();
-          const dt = d.reportedAt ? new Date(d.reportedAt).toLocaleDateString() : 'Recently';
-          box.className = "imei-alert-box imei-alert-red";
-          box.innerHTML = `⚠️ WARNING: This device (${d.model}) was REPORTED MISSING on FoundlyGlobal (${dt}). Do not purchase — contact owner at ${d.ownerPhone}.`;
-        } else {
-          box.className = "imei-alert-box imei-alert-green";
-          box.textContent = "✅ SAFE: No missing or stolen report found for this IMEI on FoundlyGlobal.";
-        }
-      } catch (e) {
-        box.className = "imei-alert-box imei-alert-red";
-        box.textContent = "Error checking IMEI: " + e.message;
-      }
     }
 
     // ================= EXISTING REPORTS & A4 PDF GENERATOR =================
@@ -812,7 +638,7 @@
           container.innerHTML = `
             <div class="empty-card">
               You haven't submitted any reports yet.<br>
-              Click 'I Lost Something' or 'I Found Something' to create one.
+              Tap one of the buttons above to report a lost/found item or person.
             </div>`;
           return;
         }
@@ -989,18 +815,30 @@
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 13px sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('1. SUBJECT / ITEM IDENTIFICATION', tableX + 10, curY + 20);
+        ctx.fillText(isPerson ? '1. MISSING PERSON IDENTIFICATION' : '1. ITEM IDENTIFICATION', tableX + 10, curY + 20);
         curY += 30;
 
-        curY = drawTableRow('Subject / Title', report.name || 'Missing Item', tableX, curY, tableW, 130, 42);
-        curY = drawTableRow('Category', report.category || 'General', tableX, curY, tableW, 130, 38);
-
-        if ((isPerson || report.category === 'Pets') && (report.age || report.gender)) {
-          const ag = [report.age ? `${report.age} Years` : '', report.gender || ''].filter(Boolean).join(' / ');
-          curY = drawTableRow('Age & Gender', ag, tableX, curY, tableW, 130, 38);
+        if (isPerson) {
+          const cleanName = report.fullName || String(report.name || 'Not Specified').replace(/\s*\([^)]*\)\s*$/, '');
+          curY = drawTableRow('Full Name', cleanName, tableX, curY, tableW, 130, 42);
+          curY = drawTableRow('Category', report.category || 'Person', tableX, curY, tableW, 130, 38);
+          if (report.dob) {
+            curY = drawTableRow('Date of Birth', report.dob, tableX, curY, tableW, 130, 38);
+          }
+          if (report.age || report.gender) {
+            const ag = [report.age ? `${report.age} Years` : '', report.gender || ''].filter(Boolean).join(' / ');
+            curY = drawTableRow('Age & Gender', ag, tableX, curY, tableW, 130, 38);
+          }
+          curY = drawTableRow('Condition', report.condition || 'Not Specified', tableX, curY, tableW, 130, 38);
+        } else {
+          curY = drawTableRow('Item Name', report.name || 'Missing Item', tableX, curY, tableW, 130, 42);
+          curY = drawTableRow('Category', report.category || 'General', tableX, curY, tableW, 130, 38);
+          if (report.category === 'Pets' && (report.age || report.gender)) {
+            const ag = [report.age ? `${report.age} Years` : '', report.gender || ''].filter(Boolean).join(' / ');
+            curY = drawTableRow('Age & Gender', ag, tableX, curY, tableW, 130, 38);
+          }
+          curY = drawTableRow('Condition', report.condition || 'Not Specified', tableX, curY, tableW, 130, 38);
         }
-
-        curY = drawTableRow('Condition', report.condition || 'Not Specified', tableX, curY, tableW, 130, 38);
 
         if (report.reward) {
           curY = drawTableRow('Reward Offered', report.reward, tableX, curY, tableW, 130, 38);

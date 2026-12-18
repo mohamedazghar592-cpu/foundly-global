@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Foundly - Report Item / Person</title>
+  <title>FoundlyGlobal - Submit Report</title>
   
   <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
   <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyBHE2C5oePcMjvqH8Hd8dvBdbEcPMTKLmU",
-  authDomain: "foundlyglobal.firebaseapp.com",
-  projectId: "foundlyglobal",
-  storageBucket: "foundlyglobal.firebasestorage.app",
-  messagingSenderId: "281291658460",
-  appId: "1:281291658460:web:7c01f664112d75531f1019"
-};
+    const firebaseConfig = {
+      apiKey: "AIzaSyBHE2C5oePcMjvqH8Hd8dvBdbEcPMTKLmU",
+      authDomain: "foundlyglobal.firebaseapp.com",
+      projectId: "foundlyglobal",
+      storageBucket: "foundlyglobal.firebasestorage.app",
+      messagingSenderId: "281291658460",
+      appId: "1:281291658460:web:7c01f664112d75531f1019"
+    };
     if (!firebase.apps.length) {
       firebase.initializeApp(firebaseConfig);
     }
@@ -29,13 +29,15 @@ const firebaseConfig = {
     body { background-color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; padding: 16px; padding-bottom: 40px; }
     .form-container { width: 100%; max-width: 480px; }
     
-    .top-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .top-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
     .btn-back { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; text-decoration: none; color: #0f172a; }
     .page-title { font-size: 20px; font-weight: 800; color: #0f172a; }
     
-    .report-badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 14px; }
+    .report-badge { display: inline-block; padding: 5px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 14px; letter-spacing: 0.3px; }
     .badge-lost { background: #fee2e2; color: #dc2626; }
     .badge-found { background: #dcfce7; color: #16a34a; }
+    .badge-person-lost { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+    .badge-person-found { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
     
     .section-card { background: #ffffff; border-radius: 18px; padding: 20px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.03); margin-bottom: 16px; }
     .section-title { font-size: 14.5px; font-weight: 700; color: #1e293b; margin-bottom: 14px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
@@ -74,25 +76,22 @@ const firebaseConfig = {
       <div class="section-card">
         <div class="section-title" id="sec1Title">1. What are you reporting?</div>
 
+        <!-- PERSON IDENTITY FIELDS (ONLY SHOWN IN PERSON MODE) -->
+        <div id="personIdentityGroup" style="display: none;">
+          <div class="form-group">
+            <label class="form-label" id="personFullNameLabel">Full Name of Missing Person <span style="color:#dc2626;">*</span></label>
+            <input type="text" id="personFullName" class="form-input" placeholder="Enter full name (e.g. Rahul Kumar)" style="background:#ffffff;">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date of Birth (Optional)</label>
+            <input type="text" id="personDob" class="form-input" placeholder="DD/MM/YYYY (e.g. 15/08/1995)" maxlength="10" inputmode="numeric" style="background:#ffffff;">
+          </div>
+        </div>
+
         <div class="form-group">
-          <label class="form-label">Category</label>
+          <label class="form-label" id="categoryLabel">Category</label>
           <select id="itemCategory" class="form-select" onchange="updateFormBasedOnCategory()" required>
             <option value="">-- Select Category --</option>
-            <optgroup label="👤 People (Urgent)">
-              <option value="Person - Child" id="optChild">👶 Missing Child</option>
-              <option value="Person - Adult/Elderly" id="optAdult">👤 Missing Adult / Elderly</option>
-            </optgroup>
-            <optgroup label="🐾 Living Pets">
-              <option value="Pets">🐶 Pets (Dog, Cat, Bird)</option>
-            </optgroup>
-            <optgroup label="📱 Items & Valuables">
-              <option value="Electronics">📱 Electronics (Mobile, Laptop)</option>
-              <option value="Jewelry">💍 Jewelry & Valuables</option>
-              <option value="Bags & Wallets">👜 Wallets, Bags & Purse</option>
-              <option value="Keys">🔑 Keys</option>
-              <option value="Documents">📄 Documents & Cards</option>
-              <option value="Other">📦 Other Items</option>
-            </optgroup>
           </select>
         </div>
 
@@ -104,7 +103,7 @@ const firebaseConfig = {
         </div>
 
         <div class="form-group" id="conditionFieldGroup">
-          <label class="form-label">Condition / Status</label>
+          <label class="form-label" id="conditionLabel">Condition / Status</label>
           <select id="itemCondition" class="form-select"></select>
         </div>
 
@@ -156,7 +155,7 @@ const firebaseConfig = {
         </div>
 
         <div class="form-group">
-          <label class="form-label">Description / Identifying Marks</label>
+          <label class="form-label" id="descLabel">Description / Identifying Marks</label>
           <textarea id="itemDesc" class="form-textarea" placeholder="Describe color, special marks, clothes, or covers..."></textarea>
         </div>
       </div>
@@ -205,6 +204,7 @@ const firebaseConfig = {
           <input type="tel" id="contactPhone" class="form-input" placeholder="Enter phone number" required style="background:#ffffff;">
         </div>
       </div>
+
       <button type="submit" class="btn-submit" id="submitBtn">Search Possible Matches →</button>
       <button type="button" class="btn-download-a4" id="downloadA4Btn" onclick="downloadA4Poster()">📄 Download A4 Missing Sheet (PNG)</button>
     </form>
@@ -212,24 +212,91 @@ const firebaseConfig = {
 
   <script>
     const reportType = localStorage.getItem('foundly_report_type') || 'LOST';
-    const badge = document.getElementById('reportTypeBadge');
-    badge.textContent = reportType + " REPORT";
+    const reportMode = localStorage.getItem('foundly_report_mode') || 'ITEM'; // 'ITEM' or 'PERSON'
+    const isPersonMode = reportMode === 'PERSON';
 
-    if (reportType === 'FOUND') {
-      badge.className = 'report-badge badge-found';
-      document.getElementById('mainPageTitle').textContent = 'Submit Found Report';
-      document.getElementById('sec1Title').textContent = '1. What did you find?';
-      document.getElementById('optChild').textContent = '👶 Found Child';
-      document.getElementById('optAdult').textContent = '👤 Found Adult / Elderly';
-      document.getElementById('ageLabel').textContent = 'Approx. Age';
-      document.getElementById('foundCustodyGroup').style.display = 'block';
-      document.getElementById('sec2Title').textContent = '2. Found Location & Time Details';
-      document.getElementById('landmarkLabel').textContent = 'Found Location / Gate / Landmark';
-      document.getElementById('locLandmark').placeholder = 'e.g. Gate 2 Security / Food Court Table 4';
-      document.getElementById('timeLabel').textContent = 'Found Date & Time';
-      document.getElementById('contactNameLabel').textContent = 'Finder / Hub Officer Name (Click to edit)';
-      document.getElementById('contactPhoneLabel').textContent = 'Finder / Help Desk Phone (Click to edit)';
-      document.getElementById('downloadA4Btn').textContent = '📄 Download A4 Found Notice (PNG)';
+    const badge = document.getElementById('reportTypeBadge');
+    const categorySelect = document.getElementById('itemCategory');
+    const personIdentityGroup = document.getElementById('personIdentityGroup');
+    const personFullNameInput = document.getElementById('personFullName');
+
+    // Configure UI strictly for ITEM vs PERSON
+    if (isPersonMode) {
+      personIdentityGroup.style.display = 'block';
+      personFullNameInput.required = true;
+
+      if (reportType === 'FOUND') {
+        badge.textContent = "FOUND PERSON REPORT";
+        badge.className = 'report-badge badge-person-found';
+        document.getElementById('mainPageTitle').textContent = 'I Found a Person';
+        document.getElementById('sec1Title').textContent = '1. Details of Found Person';
+        document.getElementById('personFullNameLabel').innerHTML = 'Full Name of Found Person <span style="color:#dc2626;">*</span>';
+        document.getElementById('personFullName').placeholder = 'Enter full name (or "Unknown" if not known)';
+        document.getElementById('ageLabel').textContent = 'Approx. Age';
+        document.getElementById('foundCustodyGroup').style.display = 'block';
+        document.getElementById('sec2Title').textContent = '2. Where was the person found?';
+        document.getElementById('landmarkLabel').textContent = 'Found Location / Landmark';
+        document.getElementById('locLandmark').placeholder = 'e.g. Railway Station Platform 2 / Tea Stall';
+        document.getElementById('timeLabel').textContent = 'Found Date & Time';
+        document.getElementById('contactNameLabel').textContent = 'Finder / Officer Name (Click to edit)';
+        document.getElementById('contactPhoneLabel').textContent = 'Finder / Help Desk Phone (Click to edit)';
+        document.getElementById('downloadA4Btn').textContent = '📄 Download A4 Found Person Notice (PNG)';
+      } else {
+        badge.textContent = "MISSING PERSON (URGENT)";
+        badge.className = 'report-badge badge-person-lost';
+        document.getElementById('mainPageTitle').textContent = 'Report Missing Person';
+        document.getElementById('sec1Title').textContent = '1. Missing Person Details';
+        document.getElementById('personFullNameLabel').innerHTML = 'Enter Full Name of Missing Person <span style="color:#dc2626;">*</span>';
+        document.getElementById('ageLabel').textContent = 'Age';
+        document.getElementById('downloadA4Btn').textContent = '📄 Download A4 Missing Person Poster (PNG)';
+      }
+
+      document.getElementById('categoryLabel').textContent = 'Person Category';
+      document.getElementById('conditionLabel').textContent = 'Health / Condition';
+      document.getElementById('descLabel').textContent = 'Clothes, Appearance & Identifying Marks';
+      document.getElementById('itemDesc').placeholder = 'Describe shirt/saree color, height, language spoken, birthmarks...';
+
+      categorySelect.innerHTML = `
+        <option value="">-- Select Person Category --</option>
+        <option value="Person - Child">👶 ${reportType === 'FOUND' ? 'Found Child' : 'Missing Child'}</option>
+        <option value="Person - Adult/Elderly">👤 ${reportType === 'FOUND' ? 'Found Adult / Elderly' : 'Missing Adult / Elderly'}</option>
+      `;
+    } else {
+      // ITEM MODE (Electronics, Pets, Jewelry, Bags, Keys, Documents, Other)
+      personIdentityGroup.style.display = 'none';
+      personFullNameInput.required = false;
+
+      if (reportType === 'FOUND') {
+        badge.textContent = "FOUND ITEM REPORT";
+        badge.className = 'report-badge badge-found';
+        document.getElementById('mainPageTitle').textContent = 'I Found Something';
+        document.getElementById('sec1Title').textContent = '1. What item did you find?';
+        document.getElementById('foundCustodyGroup').style.display = 'block';
+        document.getElementById('sec2Title').textContent = '2. Found Location & Time Details';
+        document.getElementById('landmarkLabel').textContent = 'Found Location / Gate / Landmark';
+        document.getElementById('locLandmark').placeholder = 'e.g. Gate 2 Security / Food Court Table 4';
+        document.getElementById('timeLabel').textContent = 'Found Date & Time';
+        document.getElementById('contactNameLabel').textContent = 'Finder / Hub Officer Name (Click to edit)';
+        document.getElementById('contactPhoneLabel').textContent = 'Finder / Help Desk Phone (Click to edit)';
+        document.getElementById('downloadA4Btn').textContent = '📄 Download A4 Found Notice (PNG)';
+      } else {
+        badge.textContent = "LOST ITEM REPORT";
+        badge.className = 'report-badge badge-lost';
+        document.getElementById('mainPageTitle').textContent = 'I Lost Something';
+        document.getElementById('sec1Title').textContent = '1. What item did you lose?';
+        document.getElementById('downloadA4Btn').textContent = '📄 Download A4 Missing Sheet (PNG)';
+      }
+
+      categorySelect.innerHTML = `
+        <option value="">-- Select Item Category --</option>
+        <option value="Electronics">📱 Electronics (Mobile, Laptop)</option>
+        <option value="Pets">🐶 Pets (Dog, Cat, Bird)</option>
+        <option value="Jewelry">💍 Jewelry & Valuables</option>
+        <option value="Bags & Wallets">👜 Wallets, Bags & Purse</option>
+        <option value="Keys">🔑 Keys</option>
+        <option value="Documents">📄 Documents & Cards</option>
+        <option value="Other">📦 Other Items</option>
+      `;
     }
 
     document.getElementById('contactName').value = localStorage.getItem('foundly_user_name') || '';
@@ -269,7 +336,7 @@ const firebaseConfig = {
       const personDetailsGroup = document.getElementById('personDetailsGroup');
       const rewardGroup = document.getElementById('rewardGroup');
 
-      itemNameSelect.innerHTML = '<option value="">-- Select Item Name --</option>';
+      itemNameSelect.innerHTML = '<option value="">-- Select Option --</option>';
       conditionSelect.innerHTML = '';
       personDetailsGroup.style.display = 'none';
       rewardGroup.style.display = 'none';
@@ -376,16 +443,27 @@ const firebaseConfig = {
 
     function downloadA4Poster() {
       const cat = document.getElementById('itemCategory').value;
-      const name = document.getElementById('itemName').value;
-      if (!cat || !name) {
-        alert("Please select Category and Item/Person Name first.");
+      const profileName = document.getElementById('itemName').value;
+      const fullName = isPersonMode ? document.getElementById('personFullName').value.trim() : '';
+      const dob = isPersonMode ? document.getElementById('personDob').value : '';
+
+      if (isPersonMode && !fullName) {
+        alert("Please enter the Full Name of the person first.");
+        personFullNameInput.focus();
+        return;
+      }
+      if (!cat || !profileName) {
+        alert("Please select Category and Profile/Item Name first.");
         return;
       }
 
       const report = {
         type: reportType,
+        mode: reportMode,
         category: cat,
-        name: name,
+        fullName: fullName,
+        dob: dob,
+        name: isPersonMode ? `${fullName} (${profileName})` : profileName,
         condition: document.getElementById('itemCondition').value,
         age: document.getElementById('personAge').value,
         gender: document.getElementById('personGender').value,
@@ -422,12 +500,14 @@ const firebaseConfig = {
       ctx.fillRect(innerX, pad + 24, innerW, 74);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = '900 34px sans-serif';
+      ctx.font = '900 32px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(report.type === 'FOUND' ? 'FOUND ITEM / PERSON NOTICE' : 'MISSING', canvas.width / 2, pad + 73);
+      const bannerText = isPersonMode
+        ? (report.type === 'FOUND' ? 'FOUND PERSON NOTICE' : 'MISSING PERSON ALERT')
+        : (report.type === 'FOUND' ? 'FOUND ITEM NOTICE' : 'MISSING ITEM REPORT');
+      ctx.fillText(bannerText, canvas.width / 2, pad + 73);
 
-      const isUrgent = report.category.startsWith('Person');
-      const tagText = isUrgent ? `URGENT • ${report.category.toUpperCase()}` : `CATEGORY: ${report.category.toUpperCase()}`;
+      const tagText = isPersonMode ? `URGENT • ${report.category.toUpperCase()}` : `CATEGORY: ${report.category.toUpperCase()}`;
       ctx.font = 'bold 15px sans-serif';
       const tagW = ctx.measureText(tagText).width + 28;
       ctx.fillStyle = report.type === 'FOUND' ? '#dcfce7' : '#fee2e2';
@@ -483,8 +563,16 @@ const firebaseConfig = {
         ctx.textAlign = 'left';
         ctx.fillStyle = '#0f172a';
         ctx.font = 'bold 26px sans-serif';
-        ctx.fillText(report.name, tableX, curY);
+        ctx.fillText(isPersonMode ? report.fullName : report.name, tableX, curY);
         curY += 38;
+
+        if (isPersonMode) {
+          curY = drawWrappedRow('Profile:', profileName, tableX, curY, tableW);
+          if (report.dob) {
+            const formattedDob = new Date(report.dob + 'T00:00:00').toLocaleDateString('en-GB');
+            curY = drawWrappedRow('Date of Birth:', formattedDob, tableX, curY, tableW);
+          }
+        }
 
         curY = drawWrappedRow('Condition:', report.condition, tableX, curY, tableW);
         if ((report.category.startsWith('Person') || report.category === 'Pets') && (report.age || report.gender)) {
@@ -512,7 +600,7 @@ const firebaseConfig = {
         fullY = drawWrappedRow(timeHeading, seenTime, innerX, fullY, innerW);
 
         if (report.desc) {
-          fullY = drawWrappedRow('Custody & Identifying Details:', report.desc, innerX, fullY, innerW);
+          fullY = drawWrappedRow('Details:', report.desc, innerX, fullY, innerW);
         }
 
         const footerY = canvas.height - pad - 115;
@@ -542,7 +630,7 @@ const firebaseConfig = {
         ctx.fillText('Official A4 Sheet • Generated via FoundlyGlobal App', canvas.width / 2, footerY + 98);
 
         const link = document.createElement('a');
-        const safeName = report.name.replace(/[^a-z0-9]/gi, '_');
+        const safeName = (isPersonMode ? report.fullName : report.name).replace(/[^a-z0-9]/gi, '_');
         link.download = `Foundly_A4_${report.type}_${safeName}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
@@ -566,14 +654,27 @@ const firebaseConfig = {
 
     async function handleFormSubmit(e) {
       e.preventDefault();
+      const fullName = isPersonMode ? document.getElementById('personFullName').value.trim() : '';
+      const dob = isPersonMode ? document.getElementById('personDob').value : '';
+      const profileName = document.getElementById('itemName').value;
+
+      if (isPersonMode && !fullName) {
+        alert("Please enter the Full Name of the person.");
+        personFullNameInput.focus();
+        return;
+      }
+
       const submitBtn = document.getElementById('submitBtn');
       submitBtn.disabled = true;
       submitBtn.textContent = "Saving to Cloud Database...";
       
       const newReport = {
         type: reportType,
+        mode: reportMode,
         category: document.getElementById('itemCategory').value,
-        name: document.getElementById('itemName').value,
+        fullName: fullName,
+        dob: dob,
+        name: isPersonMode ? `${fullName} (${profileName})` : profileName,
         condition: document.getElementById('itemCondition').value,
         age: document.getElementById('personAge') ? document.getElementById('personAge').value : '',
         gender: document.getElementById('personGender') ? document.getElementById('personGender').value : '',
